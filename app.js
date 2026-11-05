@@ -108,7 +108,9 @@ function savePvpRun(){if(profileDeleting||game.mode!=='pvp'||!pvpRoomState?.id)r
 function restoreProfile(){const saved=storageGet();if(!saved||typeof saved.name!=='string'||!saved.name.trim()||!saved.game)return;
  const s=saved.game;
  try{if(!Array.isArray(s.units)||!Array.isArray(s.bag))return;const units=s.units.filter(u=>u&&TYPE[u.type]&&!SUMMON.BY_ID[u.type]&&Number.isFinite(u.uid)).map(u=>({...u,team:'blue',c:Number.isInteger(u.c)&&u.c>=0&&u.c<16?u.c:null,r:Number.isInteger(u.r)&&u.r>=0&&u.r<16?u.r:null,items:Object.fromEntries(['weapon','armor','charm'].map(slot=>[slot,u.items?.[slot]&&ITEM[u.items[slot].id]?u.items[slot]:null]))}));
- if(!units.length)return;const legacySlots=Math.max(2,units.filter(u=>u.c!==null&&u.r!==null).length);
+ // Selling every soldier is valid; only reject a save whose listed units
+ // were all discarded because their records are invalid.
+ if(!units.length&&s.units.length)return;const legacySlots=Math.max(2,units.filter(u=>u.c!==null&&u.r!==null).length);
  // Older V13 saves did not track spending. Reconstruct it from starting gold,
  // earned rewards and current balance; honor shop tiers already purchased.
  const spent=Number.isFinite(Number(s.goldSpent))&&s.goldSpent!==undefined
@@ -118,7 +120,7 @@ function restoreProfile(){const saved=storageGet();if(!saved||typeof saved.name!
  let placed=0;for(const unit of game.units){if(unit.c===null||unit.r===null)continue;placed++;if(placed>game.deploySlots){unit.c=null;unit.r=null;}}
  const progress=game.mode==='pve'?game.pve:game.mode==='boss'?game.boss:game.endless;
  if(progress.pendingNext>game.round&&!progress.ended){game.round=progress.pendingNext;game.shopRerolls=0;progress.pendingNext=0;}
- uid=Math.max(uid,...units.map(u=>u.uid));playerName=saved.name.trim().slice(0,20);if(!units.find(u=>u.uid===game.selected))game.selected=units[0].uid;}catch(_){}
+ uid=Math.max(uid,...units.map(u=>u.uid));playerName=saved.name.trim().slice(0,20);if(!units.find(u=>u.uid===game.selected))game.selected=units[0]?.uid??null;}catch(_){}
 }
 restoreProfile();
 // V7.5: kho hàng ngẫu nhiên có danh tính riêng; xem trước không tự mua.
@@ -1309,14 +1311,34 @@ function syncUI(){
 function renderShop(){
  const wrap=$('shopList'),wi=$('shopItems');const lastUnitScroll=wrap.scrollTop,lastItemScroll=wi.scrollTop;wrap.innerHTML='';wi.innerHTML='';
  for(const o of shopOffer){if(o.kind==='unit'){
-  const t=TYPE[o.id],stars=o.stars||0,price=o.price??t.price;const card=element(`<button class="shop-card shop-choice ${selectedOffer===o.key?'selected':''}" data-offer="${o.key}" aria-label="Xem ${t.name} ${stars} sao"><span class="card-portrait"><img src="${artURL(t.id)}" alt=""></span><span class="card-details"><span class="card-name">${t.label}</span><span class="card-meta">${stars?'<b class="shop-stars">'+('★'.repeat(stars))+'</b>':'☆ 0 sao'} · ${t.role}</span></span><span class="card-cost">✦ ${price.toLocaleString('vi-VN')}</span></button>`);
+  const t=TYPE[o.id],stars=o.stars||0,price=o.price??t.price;const card=element(`<button class="shop-card shop-choice ${selectedOffer===o.key?'selected':''}" data-offer="${o.key}" aria-label="Xem ${t.name} ${stars} sao" data-game-hint="Chọn để xem chỉ số và giá; bấm MUA ở khung dưới."><span class="card-portrait"><img src="${artURL(t.id)}" alt=""></span><span class="card-details"><span class="card-name">${t.label}</span><span class="card-meta">${stars?'<b class="shop-stars">'+('★'.repeat(stars))+'</b>':'☆ 0 sao'} · ${t.role}</span></span><span class="card-cost">✦ ${price.toLocaleString('vi-VN')}</span></button>`);
   card.onclick=()=>{selectedOffer=o.key;renderShop();};wrap.appendChild(card);
- }else{const it=ITEM[o.id],price=o.price??it.price;const card=element(`<button class="shop-item shop-item-expanded ${selectedOffer===o.key?'selected':''}" data-offer="${o.key}" aria-label="Xem ${it.name} cấp ${it.tier}"><img src="${imageOfItem(it.id)}"><span><b>${it.name}</b><small>${it.label} · Cấp ${it.tier}</small></span><strong>✦${price.toLocaleString('vi-VN')}</strong></button>`);card.onclick=()=>{selectedOffer=o.key;renderShop()};wi.appendChild(card)}}
+ }else{const it=ITEM[o.id],price=o.price??it.price;const card=element(`<button class="shop-item shop-item-expanded ${selectedOffer===o.key?'selected':''}" data-offer="${o.key}" aria-label="Xem ${it.name} cấp ${it.tier}" data-game-hint="Chọn món để xem công thức nâng cấp, chỉ số và giá mua."><img src="${imageOfItem(it.id)}"><span><b>${it.name}</b><small>${it.label} · Cấp ${it.tier}</small></span><strong>✦${price.toLocaleString('vi-VN')}</strong></button>`);card.onclick=()=>{selectedOffer=o.key;renderShop()};wi.appendChild(card)}}
  wrap.scrollTop=lastUnitScroll;wi.scrollTop=lastItemScroll;const inspector=$('shopInspector');const offer=shopOffer.find(x=>x.key===selectedOffer);
- if(!offer){inspector.innerHTML='<div class="shop-inspector-empty">Chọn để xem chi tiết, sau đó bấm <b>MUA</b>.</div>';return}
+ if(!offer){inspector.innerHTML='<div class="shop-inspector-empty">Chọn món để xem và mua. Kéo tướng hoặc đồ từ kho vào <b>SHOP</b> để bán lấy 75% giá.</div>';return}
  const isUnit=offer.kind==='unit',t=isUnit?TYPE[offer.id]:ITEM[offer.id],price=offer.price??t.price;const title=t.name;const st=isUnit?STATS.calculate(t.id,[],offer.stars||0):null;const detail=isUnit?`${t.role} · ${offer.stars||0} sao · ${t.desc}<br><em>HP ${st.hp} · ATK ${st.atk} · ARMOR ${st.def} · RNG ${st.range} · MS ${st.speed.toFixed(2)} · AS ${st.attackSpeed.toFixed(2)}/s · CR ${st.critChance}% · CDR ${st.cdrPct}% · Kỹ năng: ${t.skill}</em>`:`${t.label} · Cấp ${t.tier}<br>${t.description}<br><em>${t.bonus}</em>`;
- inspector.innerHTML=`<div class="inspector-head"><span>${isUnit?'THÔNG TIN CHIẾN BINH':'THÔNG TIN TRANG BỊ'}</span><b>✦ ${price.toLocaleString('vi-VN')}</b></div><div class="inspector-body"><div class="inspector-image"><img src="${isUnit?artURL(t.id):imageOfItem(t.id)}"></div><div class="inspector-text"><b>${title}</b><p>${detail}</p></div></div><button id="confirmBuy" class="confirm-buy" ${game.gold<price||game.phase!=='prepare'?'disabled':''}>✦ MUA ${isUnit?'LÍNH':'TRANG BỊ'} · ${price.toLocaleString('vi-VN')} VÀNG</button>`;
+ const upgrades=isUnit?[]:nextItemRecipes(t.id);const first=upgrades[0];const other=first?(first.a===t.id?first.b:first.a):null;
+ const recipeStrip=!isUnit&&upgrades.length?`<div class="shop-recipe-preview"><span>GHÉP CẤP ${t.tier+1}</span><button id="inspectRecipesBtn" type="button" data-game-hint="Bấm để xem các món kết hợp với trang bị này và sản phẩm nhận được."><img src="${imageOfItem(t.id)}" alt="${t.name}"><b>+</b><img src="${imageOfItem(other)}" alt="${ITEM[other].name}"><b>→</b><img src="${imageOfItem(first.out)}" alt="${ITEM[first.out].name}"><small>${upgrades.length>1?'Xem '+upgrades.length+' công thức':'Xem công thức'}</small></button></div>`:'';
+ inspector.innerHTML=`<div class="inspector-head"><span>${isUnit?'THÔNG TIN CHIẾN BINH':'THÔNG TIN TRANG BỊ'}</span><b>✦ ${price.toLocaleString('vi-VN')}</b></div><div class="inspector-body"><div class="inspector-image"><img src="${isUnit?artURL(t.id):imageOfItem(t.id)}"></div><div class="inspector-text"><b>${title}</b><p>${detail}</p></div></div>${recipeStrip}<button id="confirmBuy" class="confirm-buy" ${game.gold<price||game.phase!=='prepare'?'disabled':''}>✦ MUA ${isUnit?'LÍNH':'TRANG BỊ'} · ${price.toLocaleString('vi-VN')} VÀNG</button>`;
+ if(!isUnit&&upgrades.length)$('inspectRecipesBtn').onclick=()=>showItemRecipes(t.id);
  $('confirmBuy').onclick=()=>buyOffer(offer.key);
+}
+function nextItemRecipes(itemId){const current=ITEM[itemId];return current?FORGE_RECIPES.filter(rec=>(rec.a===itemId||rec.b===itemId)&&ITEM[rec.out]?.tier===current.tier+1):[];}
+function showItemRecipes(itemId){const item=ITEM[itemId],recipes=nextItemRecipes(itemId);if(!item)return;
+ const rows=recipes.map(rec=>{const partner=rec.a===itemId?rec.b:rec.a;return `<div class="item-recipe-row"><img src="${imageOfItem(itemId)}" alt=""><span>+</span><img src="${imageOfItem(partner)}" alt=""><span>→</span><img src="${imageOfItem(rec.out)}" alt=""><div><b>${ITEM[partner].name}</b><small>Ra ${ITEM[rec.out].name} · Cấp ${ITEM[rec.out].tier} · Phí ${rec.cost} vàng</small></div></div>`;}).join('');
+ $('modalContents').innerHTML=`<h2>⚒ CÔNG THỨC · ${item.name}</h2><p>${recipes.length?'Kết hợp với những món dưới đây để nâng cấp.':'Chưa có công thức nâng cấp tiếp cho trang bị này.'}</p><div class="item-recipe-list">${rows}</div>`;$('modal').classList.remove('hidden');
+}
+function resaleValue(price){return Math.max(0,Math.round(Math.max(0,Number(price)||0)*.75));}
+function unitResaleGold(unit){return resaleValue(SHOP.unitPrice(TYPE[unit.type].price,unit.stars||0));}
+function itemResaleGold(item){const purchased=Number(item.price);const market=ITEM_MARKET_PRICE[item.id]||ITEM[item.id]?.price||0;return resaleValue(purchased>0?purchased:market);}
+function sellUnit(uidToSell){if(game.phase!=='prepare')return notice('Chỉ bán tướng khi đang chuẩn bị.');const unit=game.units.find(u=>u.uid===uidToSell&&u.team==='blue');if(!unit)return;
+ const refund=unitResaleGold(unit);const commit=()=>{if(game.phase!=='prepare'||!game.units.some(u=>u.uid===uidToSell))return;for(const slot of ['weapon','armor','charm'])if(unit.items?.[slot])game.bag.push(unit.items[slot]);game.units=game.units.filter(u=>u.uid!==uidToSell);game.gold+=refund;if(game.selected===uidToSell)game.selected=game.units[0]?.uid??null;hoveredUnit=null;syncUI();playSfx('buy');notice('Đã bán '+TYPE[unit.type].name+' +'+refund+' vàng (75%). Trang bị đã về kho.');};
+ if(unit.stars>=4)UI.confirmation({title:'BÁN TƯỚNG '+unit.stars+' SAO?',message:'Bán '+TYPE[unit.type].name+' để nhận '+refund+' vàng. Tướng sẽ mất vĩnh viễn, đồ đang mặc được trả về kho.',primaryLabel:'BÁN '+refund+' VÀNG',danger:true,onConfirm:commit});else commit();
+}
+function sellItem(serial,source='bag',ownerUid=null,slot=null){if(game.phase!=='prepare')return notice('Chỉ bán trang bị khi đang chuẩn bị.');let item,owner;
+ if(source==='equipped'){owner=game.units.find(u=>u.uid===ownerUid);item=owner?.items?.[slot];if(!item||item.serial!==serial)return;}else{item=game.bag.find(it=>it.serial===serial&&!LUCK.isOrb(it));if(!item)return;}
+ const refund=itemResaleGold(item);const commit=()=>{if(game.phase!=='prepare')return;if(source==='equipped'){if(owner.items[slot]!==item)return;owner.items[slot]=null;}else{if(!game.bag.includes(item))return;game.bag=game.bag.filter(it=>it!==item);}game.gold+=refund;syncUI();playSfx('buy');notice('Đã bán '+item.name+' +'+refund+' vàng (75%).');};
+ if(item.tier>=4)UI.confirmation({title:'BÁN TRANG BỊ CẤP '+item.tier+'?',message:'Bán '+item.name+' để nhận '+refund+' vàng. Không thể hoàn tác.',primaryLabel:'BÁN '+refund+' VÀNG',danger:true,onConfirm:commit});else commit();
 }
 function buyOffer(key){
  if(game.phase!=='prepare')return notice('Không thể mua trong lúc chiến đấu');
@@ -1326,14 +1348,14 @@ function buyOffer(key){
  if(o.kind==='unit'){const u=makeUnit(t.id);u.stars=Math.max(0,Math.min(5,o.stars||0));game.units.push(u);game.selected=u.uid}else game.bag.push({...t,price,serial:Date.now()+Math.random()});
  shopOffer=shopOffer.filter(x=>x.key!==key);const levelUp=recordGoldSpending(price);selectedOffer=null;syncUI();playSfx('buy');notice(levelUp?'Đã mua '+t.name+' · SHOP TỰ LÊN CẤP '+game.shopLevel+'!':'Đã mua '+t.name+' • Ô hàng đã hết');
 }
-function renderBarracks(){const wrap=$('barracksList');wrap.innerHTML='';for(const u of game.units){const t=TYPE[u.type],card=element(`<button class="barracks-card ${u.uid===game.selected?'is-selected':''}" data-uid="${u.uid}" title="${t.name} · ${'★'.repeat(u.stars)} · ${u.c===null?'Trong kho':'Đã ra sân'}"><div class="barracks-img"><img draggable="false" src="${artURL(u.type)}"></div><span class="barracks-status">${u.c===null?'KHO':'SÂN'}</span></button>`);card.addEventListener('pointerdown',ev=>startUnitDrag(ev,u.uid,'dock'));card.addEventListener('pointerenter',()=>{if(!dragState)showHover(u)});card.addEventListener('pointerleave',()=>{if(!dragState)showHover(null)});card.onclick=()=>{if(pointerWasDragged)return;game.selected=u.uid;syncUI()};wrap.appendChild(card)}}
+function renderBarracks(){const wrap=$('barracksList');wrap.innerHTML='';for(const u of game.units){const t=TYPE[u.type],card=element(`<button class="barracks-card ${u.uid===game.selected?'is-selected':''}" data-uid="${u.uid}" title="${t.name} · ${'★'.repeat(u.stars)} · ${u.c===null?'Trong kho':'Đã ra sân'}" data-game-hint="Nhấp để chọn rồi nhấp đồ trong Kho để mặc. Kéo tướng vào Shop để bán 75%. Nhấp đúp tướng trên sân để thu hồi."><div class="barracks-img"><img draggable="false" src="${artURL(u.type)}"></div><span class="barracks-status">${u.c===null?'KHO':'SÂN'}</span></button>`);card.addEventListener('pointerdown',ev=>startUnitDrag(ev,u.uid,'dock'));card.addEventListener('pointerenter',()=>{if(!dragState)showHover(u)});card.addEventListener('pointerleave',()=>{if(!dragState)showHover(null)});card.onclick=()=>{if(pointerWasDragged)return;game.selected=u.uid;syncUI()};wrap.appendChild(card)}}
 const orbImageOf=orb=>assetURL('orb_'+orb.orbType+'.svg');
 let selectedAscensionOrb=null,orbDragState=null;
 function renderItems(){const wrap=$('inventoryGrid');wrap.innerHTML='';for(const it of game.bag){if(LUCK.isOrb(it)){
   const active=selectedAscensionOrb===it.serial,el=element(`<button class="item-tile orb-tile orb-${it.orbType} ${active?'orb-selected':''}" data-orb-serial="${it.serial}" title="${LUCK.orbLabel(it)} · ${LUCK.orbDescription(it)}"><img draggable="false" src="${orbImageOf(it)}"><b class="orb-level">${it.tier===2?'II':'I'}</b></button>`);
   if(it.orbType==='ascension')el.addEventListener('pointerdown',e=>startOrbDrag(e,it.serial));
   el.onclick=()=>{if(orbDragState)return;activateOrb(it.serial)};wrap.appendChild(el);continue}
-  const el=element(`<button class="item-tile" title="${it.name}: ${it.bonus}"><img draggable="false" src="${imageOfItem(it.id)}"></button>`);el.onclick=()=>equip(it);wrap.appendChild(el)}for(let i=game.bag.length;i<10;i++)wrap.appendChild(element(`<div class="item-empty"></div>`));$('equipInstruction').textContent=selectedAscensionOrb!==null?'Chọn lính đúng sao trên sân để dùng cầu':game.bag.some(LUCK.isOrb)?'Chạm để mở cầu · kéo cầu sao lên lính':game.bag.length?'Chọn đồ để mặc':'Mua đồ ở SHOP'}
+  const el=element(`<button class="item-tile sell-draggable" title="${it.name}: ${it.bonus}" data-game-hint="Nhấp để mặc cho tướng đang chọn. Kéo món đồ này vào Shop để bán lấy 75% giá mua."><img draggable="false" src="${imageOfItem(it.id)}"></button>`);el.addEventListener('pointerdown',ev=>startItemDrag(ev,it.serial,'bag'));el.onclick=()=>{if(performance.now()<itemClickSuppressedUntil)return;equip(it)};wrap.appendChild(el)}for(let i=game.bag.length;i<10;i++)wrap.appendChild(element(`<div class="item-empty"></div>`));$('equipInstruction').textContent=selectedAscensionOrb!==null?'Chọn lính đúng sao trên sân để dùng cầu':game.bag.some(LUCK.isOrb)?'Chạm để mở cầu · kéo cầu sao lên lính':game.bag.length?'Chọn tướng rồi nhấp đồ để mặc · kéo vào Shop để bán':'Mua đồ ở SHOP'}
 function activateOrb(serial,target=null){if(game.phase!=='prepare')return notice('Chỉ dùng cầu trong giai đoạn chuẩn bị');const orb=game.bag.find(x=>x.serial===serial&&LUCK.isOrb(x));if(!orb)return;
  if(orb.orbType==='ascension'){
   if(!target){selectedAscensionOrb=serial;renderItems();notice(LUCK.orbDescription(orb));return}
@@ -1369,9 +1391,9 @@ function renderSelected(){
  $('skillDesc').textContent=pvpMask?'PvP: chỉ hiển thị cấp sao đối thủ':t.skill;
  $('skillRow').innerHTML=pvpMask?'':t.skillIcons.slice(0,2).map((ic,i)=>`<span class="skill-icon" title="${i===0?t.skill:t.desc}">${ic}</span>`).join('');
  const slots=$('heroEquipSlots');slots.innerHTML='';if(pvpMask){slots.innerHTML='<span class="equip-private">ẨN TRANG BỊ PvP</span>';return}
- for(const slot of ['weapon','armor','charm']){const it=u.items?.[slot];let el=element(`<div class="hero-equip-slot" title="${it?it.name:slot}">${it?`<img src="${imageOfItem(it.id)}">`:({weapon:'⚔',armor:'⛨',charm:'✥'}[slot])}</div>`);if(it&&!enemy){el.style.cursor='pointer';el.onclick=()=>{if(game.phase==='battle'||game.mode==='pvp'&&game.phase!=='prepare')return;game.bag.push(it);u.items[slot]=null;syncUI();playSfx('unequip');notice('Đã tháo '+it.name)}}slots.appendChild(el)}
+ for(const slot of ['weapon','armor','charm']){const it=u.items?.[slot];const help=it&&!enemy?'Nhấp để tháo về Kho; kéo đồ đang mặc vào Shop để bán 75%.':'Chọn tướng rồi nhấp trang bị cùng ô trong Kho để mặc.';let el=element(`<div class="hero-equip-slot ${it&&!enemy?'sell-draggable':''}" title="${it?it.name:slot}" data-game-hint="${help}">${it?`<img draggable="false" src="${imageOfItem(it.id)}">`:({weapon:'⚔',armor:'⛨',charm:'✥'}[slot])}</div>`);if(it&&!enemy){el.style.cursor='pointer';el.addEventListener('pointerdown',ev=>startItemDrag(ev,it.serial,'equipped',u.uid,slot));el.onclick=()=>{if(performance.now()<itemClickSuppressedUntil||game.phase!=='prepare')return;game.bag.push(it);u.items[slot]=null;syncUI();playSfx('unequip');notice('Đã tháo '+it.name)}}slots.appendChild(el)}
 }
-let pointerWasDragged=false;let lastUnitTap={uid:null,t:0,x:0,y:0},suppressCanvasClickUntil=0;
+let pointerWasDragged=false,itemClickSuppressedUntil=0,shopClickSuppressedUntil=0;let lastUnitTap={uid:null,t:0,x:0,y:0},suppressCanvasClickUntil=0;
 function isDoubleUnitTap(uid,ev){const t=performance.now();const twice=lastUnitTap.uid===uid&&t-lastUnitTap.t<390&&Math.hypot(ev.clientX-lastUnitTap.x,ev.clientY-lastUnitTap.y)<24;lastUnitTap={uid,t,x:ev.clientX,y:ev.clientY};return twice;}
 function renderDock(){const count=$('fuseCount');if(count)count.textContent=getFusablePairs().length}
 function getFusablePairs(){const pairs=[];
@@ -1405,18 +1427,30 @@ function unitAtPointer(ev){const rect=canvas.getBoundingClientRect(),x=(ev.clien
  return units.map(u=>({u,p:pos(u.c,u.r),height:u.isSummon?34:(combatRole(u.type)==='guardian'?107:combatRole(u.type)==='healer'?102:100)*(1+u.stars*.025)}))
  .filter(({p,height})=>Math.abs(p.x-x)<32&&y>=p.y-height+1&&y<=p.y+16)
  .sort((a,b)=>Math.abs((a.p.y-a.height*.52)-y)-Math.abs((b.p.y-b.height*.52)-y))[0]?.u||null}
-function startUnitDrag(ev,uid,origin){if(game.phase!=='prepare'||ev.button!==0)return;pointerWasDragged=false;dragState={uid,origin,x:ev.clientX,y:ev.clientY,moved:false,hover:null};const u=game.units.find(x=>x.uid===uid);$('dragGhost').innerHTML=`<img src="${artURL(u.type)}">`;ev.preventDefault()}
+function shopDropAt(x,y){const shop=document.querySelector('.shop-panel');if(!shop)return false;const r=shop.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;}
+function updateShopSellTarget(active,x=0,y=0){const shop=document.querySelector('.shop-panel');if(!shop)return;shop.classList.toggle('sell-target-active',Boolean(active));shop.classList.toggle('sell-target-hover',Boolean(active&&shopDropAt(x,y)));}
+function startUnitDrag(ev,uid,origin){if(game.phase!=='prepare'||ev.button!==0||itemDragState||orbDragState)return;const u=game.units.find(x=>x.uid===uid);if(!u)return;pointerWasDragged=false;dragState={uid,origin,x:ev.clientX,y:ev.clientY,moved:false,hover:null};$('dragGhost').innerHTML=`<img src="${artURL(u.type)}"><span class="drag-sale-price">BÁN +${unitResaleGold(u)} ✦</span>`;ev.preventDefault()}
+let itemDragState=null;
+function startItemDrag(ev,serial,source='bag',ownerUid=null,slot=null){if(game.phase!=='prepare'||ev.button!==0||itemDragState||dragState||orbDragState)return;const item=source==='equipped'?game.units.find(u=>u.uid===ownerUid)?.items?.[slot]:game.bag.find(it=>it.serial===serial&&!LUCK.isOrb(it));if(!item||item.serial!==serial)return;
+ itemDragState={serial,source,ownerUid,slot,pointerId:ev.pointerId,x:ev.clientX,y:ev.clientY,moved:false};$('dragGhost').innerHTML=`<img src="${imageOfItem(item.id)}"><span class="drag-sale-price">BÁN +${itemResaleGold(item)} ✦</span>`;
+}
 function startOrbDrag(ev,serial){if(game.phase!=='prepare'||ev.button!==0)return;const orb=game.bag.find(x=>x.serial===serial&&LUCK.isOrb(x));if(!orb)return;pointerWasDragged=false;orbDragState={serial,x:ev.clientX,y:ev.clientY,moved:false};$('dragGhost').innerHTML=`<img src="${orbImageOf(orb)}" alt="">`;ev.preventDefault()}
 // V7.5: hover means inspect, pointerdown+movement means drag. No sticky board selection.
 window.addEventListener('pointermove',ev=>{if(!dragState)return;const d=dragState;
- if(Math.hypot(ev.clientX-d.x,ev.clientY-d.y)>7){d.moved=true;pointerWasDragged=true;$('dragGhost').classList.remove('hidden');$('dragGhost').style.left=ev.clientX+'px';$('dragGhost').style.top=ev.clientY+'px';const rect=canvas.getBoundingClientRect();d.hover=(ev.clientX>=rect.left&&ev.clientX<=rect.right&&ev.clientY>=rect.top&&ev.clientY<=rect.bottom)?eventToTile(ev):null;}
+ if(Math.hypot(ev.clientX-d.x,ev.clientY-d.y)>7){d.moved=true;pointerWasDragged=true;$('dragGhost').classList.remove('hidden');$('dragGhost').style.left=ev.clientX+'px';$('dragGhost').style.top=ev.clientY+'px';const rect=canvas.getBoundingClientRect();d.hover=(ev.clientX>=rect.left&&ev.clientX<=rect.right&&ev.clientY>=rect.top&&ev.clientY<=rect.bottom)?eventToTile(ev):null;updateShopSellTarget(true,ev.clientX,ev.clientY);}
 });
 window.addEventListener('pointerup',ev=>{if(!dragState)return;const d=dragState;dragState=null;$('dragGhost').classList.add('hidden');
  if(!d.moved){if(isDoubleUnitTap(d.uid,ev)){const unit=game.units.find(u=>u.uid===d.uid);if(unit&&unit.c!==null&&game.phase==='prepare'){suppressCanvasClickUntil=performance.now()+350;returnToBench(d.uid);return}}if(d.origin==='dock'){game.selected=d.uid;syncUI()}return}
+ updateShopSellTarget(false);
+ if(shopDropAt(ev.clientX,ev.clientY)){shopClickSuppressedUntil=performance.now()+350;sellUnit(d.uid);setTimeout(()=>pointerWasDragged=false,0);return;}
  const card=ev.target.closest?.('.barracks-card');if(card&&Number(card.dataset.uid)!==d.uid){fusePair(d.uid,Number(card.dataset.uid));}
  else{const rect=canvas.getBoundingClientRect();if(ev.clientX>=rect.left&&ev.clientX<=rect.right&&ev.clientY>=rect.top&&ev.clientY<=rect.bottom){const tile=eventToTile(ev);if(tile)placeUnit(d.uid,tile.c,tile.r)}else if(ev.target.closest?.('.barracks-panel'))returnToBench(d.uid)}
  game.selected=null;showHover(null);renderSelected();renderBarracks();
 });
+window.addEventListener('pointermove',ev=>{const d=itemDragState;if(!d||ev.pointerId!==d.pointerId)return;if(Math.hypot(ev.clientX-d.x,ev.clientY-d.y)>7){d.moved=true;$('dragGhost').classList.remove('hidden');$('dragGhost').style.left=ev.clientX+'px';$('dragGhost').style.top=ev.clientY+'px';updateShopSellTarget(true,ev.clientX,ev.clientY);}});
+window.addEventListener('pointerup',ev=>{const d=itemDragState;if(!d||ev.pointerId!==d.pointerId)return;itemDragState=null;$('dragGhost').classList.add('hidden');updateShopSellTarget(false);if(!d.moved)return;itemClickSuppressedUntil=performance.now()+350;if(shopDropAt(ev.clientX,ev.clientY)){shopClickSuppressedUntil=performance.now()+350;sellItem(d.serial,d.source,d.ownerUid,d.slot);}});
+document.addEventListener('click',ev=>{if(performance.now()<shopClickSuppressedUntil&&ev.target.closest?.('.shop-panel')){ev.preventDefault();ev.stopImmediatePropagation();}},true);
+window.addEventListener('pointercancel',()=>{dragState=null;itemDragState=null;orbDragState=null;updateShopSellTarget(false);$('dragGhost').classList.add('hidden');});
 window.addEventListener('pointermove',ev=>{if(!orbDragState)return;const d=orbDragState;if(Math.hypot(ev.clientX-d.x,ev.clientY-d.y)>7){d.moved=true;$('dragGhost').classList.remove('hidden');$('dragGhost').style.left=ev.clientX+'px';$('dragGhost').style.top=ev.clientY+'px'}});
 window.addEventListener('pointerup',ev=>{if(!orbDragState)return;const d=orbDragState;orbDragState=null;$('dragGhost').classList.add('hidden');if(!d.moved){activateOrb(d.serial);return}pointerWasDragged=true;const box=canvas.getBoundingClientRect();const over=ev.clientX>=box.left&&ev.clientX<=box.right&&ev.clientY>=box.top&&ev.clientY<=box.bottom;const target=over?unitAtPointer(ev):null;if(!target){notice('Kéo cầu thăng sao lên một tướng đang trên sân');setTimeout(()=>pointerWasDragged=false,0);return}activateOrb(d.serial,target);setTimeout(()=>pointerWasDragged=false,0)});
 canvas.addEventListener('pointermove',ev=>{if(dragState)return;const u=unitAtPointer(ev);showHover(u||null);canvas.style.cursor=u?(u.team==='blue'&&game.phase==='prepare'?'grab':'help'):'default'});
@@ -1549,6 +1583,13 @@ function openSettingsMenu(){if(game.mode==='pvp'){
   }});
  });}
 $('settingBtn').onclick=openSettingsMenu;
+function installGameHints(){const tip=document.createElement('div');tip.className='game-context-tip';tip.setAttribute('role','tooltip');document.body?.appendChild?.(tip);let active=null;
+ function hide(){active=null;tip.classList.remove('visible');}
+ function show(target){if(dragState||itemDragState||orbDragState)return;const el=target?.closest?.('[data-game-hint]');if(!el||!el.dataset.gameHint){hide();return;}if(el===active)return;active=el;tip.textContent=el.dataset.gameHint;tip.classList.add('visible');const rect=el.getBoundingClientRect(),width=Math.min(290,Math.max(150,Number(window.innerWidth)||1280)-16);tip.style.maxWidth=width+'px';const box=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min((Number(window.innerWidth)||1280)-box.width-8,rect.left+rect.width/2-box.width/2))+'px';tip.style.top=(rect.top>box.height+12?rect.top-box.height-8:rect.bottom+8)+'px';}
+ document.addEventListener('pointerover',ev=>{if(ev.pointerType!=='touch')show(ev.target)});document.addEventListener('pointerout',ev=>{if(active&&!active.contains?.(ev.relatedTarget))hide()});document.addEventListener('focusin',ev=>show(ev.target));document.addEventListener('focusout',hide);window.addEventListener('scroll',hide,true);window.addEventListener('blur',hide);
+ for(const [selector,help] of [['.shop-panel .panel-head','Kéo tướng từ Doanh trại hoặc trang bị từ Kho trở lại Shop để bán lấy 75% giá mua.'],['.barracks-panel .panel-head','Nhấp tướng để chọn, kéo lên sân để triển khai, kéo vào Shop để bán.'],['.equipment-panel .panel-head','Chọn tướng trước, rồi nhấp món đồ trong Kho để mặc; kéo đồ vào Shop để bán.'],['#forgeBtn','Ghép hai trang bị cùng ô, cùng cấp theo công thức để nâng cấp.'],['#fuseBtn','Ghép hai tướng cùng loại và cùng sao; tối đa 5 sao.'],['#benchBtn','Thu hồi tướng về Doanh trại. Có thể nhấp đúp trực tiếp lên tướng trên sân.'],['#rerollBtn','Đổi 15 món trong Shop và trừ vàng theo số lần làm mới.'],['#slotUpgradeBtn','Mua thêm ô để triển khai nhiều tướng trên sân hơn.']]){document.querySelector(selector)?.setAttribute?.('data-game-hint',help);}
+}
+installGameHints();
 $('modalClose').onclick=()=>{$('modal').classList.add('hidden')};
 function showModal(title,body){$('modalContents').innerHTML=`<h2>${title}</h2><p>${body}</p>`;$('modal').classList.remove('hidden')}
 $('modeHelpBtn').onclick=()=>{modePicker?.close();$('modalContents').innerHTML='<h2>✦ LUẬT CHƠI</h2>'+UI.modeInstructions(game.mode);$('modal').classList.remove('hidden');};
@@ -1626,7 +1667,9 @@ const pvpBridge={
   }
  },
  snapshot(){const team=game.units.filter(u=>Number.isInteger(u.c)&&Number.isInteger(u.r)&&u.c>=0&&u.c<=7&&u.r>=0&&u.r<=15).slice(0,8).map(u=>({type:u.type,stars:Math.max(0,Math.min(5,u.stars||0)),c:u.c,r:u.r,items:Object.fromEntries(['weapon','armor','charm'].map(slot=>[slot,u.items?.[slot]?.id||null]))}));
-  return {team,spent:Math.max(0,Math.round(game.goldSpent))};
+  // The server validates net spending against the wave budget. Reselling
+  // returns gold, whereas gross spending still drives Shop-level XP.
+  return {team,spent:Math.max(0,Math.round(30+game.coinsEarned-game.gold))};
  },
  startLiveBattle(state,userId){if(game.mode!=='pvp')this.enter(state,userId);
   if(game.mode!=='pvp')return;
