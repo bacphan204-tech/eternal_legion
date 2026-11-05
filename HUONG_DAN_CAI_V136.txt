@@ -1,0 +1,45 @@
+ETERNAL LEGION V13.6 - BOSS MODE
+================================
+
+PHUONG AN A: DUNG BAN VA (CHINH SUA IT FILE)
+1. Tat server cu neu dang chay (Ctrl+C tai Terminal VS Code).
+2. Sao luu thu muc Eternal Legion V13.5 dang su dung de de quay lai.
+3. Mo file Eternal_Legion_V13_6_Boss_PATCH.zip.
+4. Giai nen CAC FILE trong ZIP truc tiep vao goc thu muc game V13.5,
+   cho phep GHI DE cac file cung ten, giu nguyen thu muc assets.
+5. Mo VS Code tai thu muc game, chay npm run dev.
+6. Mo http://localhost:5173, chon Boss trong menu che do.
+
+PHUONG AN B: DUNG BAN FULL
+1. Giai nen Eternal_Legion_V13_6_Boss_FULL_VSCode.zip vao thu muc moi.
+2. Mo thu muc do bang VS Code va chay npm run dev.
+3. Khong can chep tay assets hay cai them goi npm.
+
+NEU LOI EADDRINUSE 5173: mot server cu dang su dung cong nay.
+Ban co the dung Ctrl+C o terminal cu, hoac trong PowerShell:
+  $env:PORT=5174
+  npm run dev
+Sau do vao http://localhost:5174
+
+LUAT BOSS
+- Moi 10 ai gap Boss (10, 20, 30...). Khong gioi han ai.
+- AI mang suc manh muc tieu +10% so voi PvE V13.5.
+- Boss la 1 trong 30 tuong, anh/animation x3, co them ky nang phu.
+- Thang Boss: +1 huy hieu, luu BXH, giu nguyen doi hinh va do.
+- Thua bat ky ai nao: lui ve dau chang 10 ai (28 -> 21).
+- Vang, tuong, do, Shop duoc tra ve trang thai DA LUU tai dau chang.
+- Huy hieu, ky luc da dat duoc GIU LAI.
+- O Cai dat co nut choi lai Boss tu ai 1, khong xoa huy hieu.
+- NEXT WAVE va AUTO WIN van de test; ky luc co nhan TEST.
+
+GIU NGUYEN TOAN BO:
+- Endless va PvE V13.5, Shop/level, mo o 2-8, binh do va vat pham.
+- Assets, 30 tuong, 95 trang bi, animation, VFX va am thanh.
+- LocalStorage cua ho so game va BXH Endless/PvE.
+
+KIEM TRA KY THUAT:
+  npm test
+  npm run build
+
+Luu y: BXH Boss hien tai chi luu trong trinh duyet va thiet bi nay.
+Thay trinh duyet, xoa du lieu trang hoac doi may se khong dong bo BXH.

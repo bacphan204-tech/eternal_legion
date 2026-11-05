@@ -1,0 +1,35 @@
+ETERNAL LEGION V13.0 — ENDLESS TEST
+
+CACH 1: DUNG BAN CAP NHAT NHE (khuyen dung neu ban da co V12.8.4)
+1. Sao luu toan bo thu muc V12.8.4 dang chay.
+2. Giai nen Eternal_Legion_V13_0_Endless_PATCH.zip vao ngay thu muc goc V12.8.4
+   (thu muc co app.js, index.html, package.json, assets/...).
+3. Chap nhan ghi de cac file bi trung ten.
+4. KHONG xoa thu muc assets/, audio-preview-v126/ hoac cac file cu khac.
+5. Mo Terminal trong thu muc game va chay: npm run dev
+6. Truy cap http://localhost:5173
+
+CACH 2: DUNG BAN FULL
+1. Giai nen Eternal_Legion_V13_0_Endless_FULL_VSCode.zip.
+2. Mo thu muc Eternal_Legion_V13_0_Endless_Test trong VS Code.
+3. Chay npm run dev (khong can npm install; game chi dung Node.js).
+4. Truy cap http://localhost:5173
+
+NEU CONG 5173 DANG BI CHIEM BOI BAN V12:
+PowerShell: $env:PORT=5174
+Sau do:    npm run dev
+Mo:        http://localhost:5174
+
+TEST NHANH:
+- NEXT WAVE: tu dong tinh thang va tang sang ai moi, nhan vang, 10% quay cau.
+- AUTO WIN: thang ai hien tai, hien bang ket qua; bam tiep de qua ai.
+- Dung hai nut nay se danh dau ky luc la TEST, khong xem la ket qua thi dau that.
+- Thua van nhan vang, khong ra cau, choi lai dung ai; du 10 lan thua tong cong
+  thi ket thuc Endless va luu ky luc cuc bo.
+- Tu ai 8 mo nang cap vinh vien bang vang o nut ✧+.
+
+CHI SO TAI NGUYEN, DOI HINH AI VA BANG THUONG 10 AI DAU:
+Xem TEST_V13_ENDLESS.md trong thu muc game.
+
+CANH BAO: bang xep hang hien chi luu tren may nay, chua dong bo toan cau.
+Mau gameplay V12 van nguyen; khong thay assets/ hoac am thanh.

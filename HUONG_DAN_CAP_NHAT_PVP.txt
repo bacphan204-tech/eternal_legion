@@ -1,0 +1,53 @@
+ETERNAL LEGION — BẢN FULL PVP · CHUẨN BỊ ĐƯA LÊN VERCEL
+
+1. Sao lưu thư mục game hiện đang chạy trên VS Code và dữ liệu cần giữ lại.
+
+2. Giải nén thư mục FULL mới. Mở chính thư mục này trong VS Code.
+   supabase-config.js đã điền Project URL và Publishable Key bạn cung cấp.
+   Đây không phải khóa bí mật. Nếu chuyển sang dự án Supabase khác,
+   hãy thay hai giá trị này trước khi triển khai.
+
+3. Vào Supabase Dashboard → SQL Editor → New query.
+   Nếu là dự án Supabase MỚI, chạy lần lượt TOÀN BỘ các file:
+   (1) supabase/migrations/20261104_eternal_legion_pvp.sql
+   (2) supabase/migrations/20261105_eternal_legion_device_identity.sql
+   (3) supabase/migrations/20261105_eternal_legion_pvp_hp_consensus.sql
+   (4) supabase/migrations/20261105_eternal_legion_pvp_final.sql
+   (5) supabase/migrations/20261105_eternal_legion_pvp_presence.sql
+   Chờ SQL Editor báo Success mỗi bước rồi mới chạy bước sau.
+   Nếu dự án Supabase ĐÃ CÀI các bước (1)–(4), CHỈ chạy bước (5).
+   Không xóa bảng, phòng hay dữ liệu xếp hạng thủ công.
+   Bước (5) bắt buộc để xử thua khi mất tín hiệu quá 30 giây.
+
+4. Khởi động game:
+   npm run dev
+   Mở localhost:5173 ở hai hồ sơ trình duyệt riêng và thử:
+   - Cùng một mã phòng: cả hai có hai tướng giống nhau, 30 vàng.
+   - Cả hai khóa đội hình để đánh.
+   - Người thua 3 ải liền nhận thêm 15% vàng ở ải sau,
+     tiếp tục nhận đến khi thắng. Hòa không xóa chuỗi thua.
+   - Người chơi chọn RỜI PHÒNG hoặc bấm về trang chính:
+     xác nhận xử thua; cả hai rời trận; phòng bị xóa.
+   - Nút tốc độ 2× không xuất hiện khi đang PvP.
+   - Khi một người tắt tab hoặc rớt mạng quá 30 giây, người còn lại thắng;
+     phòng được xóa và người đang online trở về chơi bình thường.
+   - Chuyển tab/chạy nền vẫn đồng bộ và tiếp tục chiến đấu.
+   - F5 hoặc mở lại game KHÔNG tự ép vào phòng PvP cũ.
+
+5. Chuẩn bị Vercel:
+   npm run build
+   Gói web tĩnh nằm trong thư mục dist/.
+   Đưa cả dự án lên Git hoặc tải dự án lên Vercel, chọn Framework: Other.
+   vercel.json đã đặt Build Command: npm run build và Output Directory: dist.
+   Chỉ dùng Publishable Key trong supabase-config.js;
+   không bao giờ ghi service_role hay sb_secret_ vào ứng dụng trình duyệt.
+
+LƯU Ý:
+- Hai hồ sơ Chrome trên cùng máy phải dùng dữ liệu trình duyệt riêng.
+- Việc bấm RỜI PHÒNG, về trang chính hoặc đổi chế độ được xác nhận xử thua.
+  Đóng tab đột ngột hoặc mất mạng sẽ xử thua sau khoảng 30 giây nếu đối thủ
+  vẫn đang kết nối. Chạy nền KHÔNG tự động xử thua.
+- Trình duyệt có thể tạm treo các tác vụ chạy nền (đặc biệt trên điện thoại).
+  Không thể bảo đảm tín hiệu liên tục nếu hệ điều hành đóng băng hẳn tab.
+- Phiên bản SQL trên máy chủ chưa được kiểm chứng trực tiếp từ gói PATCH;
+  chỉ xác nhận SQL Editor báo Success và kiểm thử thực chiến sau khi cập nhật.

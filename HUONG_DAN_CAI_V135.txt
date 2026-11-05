@@ -1,0 +1,29 @@
+ETERNAL LEGION V13.5 - HUONG DAN CAP NHAT
+=========================================
+
+NEU DANG DUNG V13.4:
+  1. Sao luu thu muc V13.4 mot ban neu muon giu ban cu.
+  2. Tai Eternal_Legion_V13_5_Both_Modes_Harder_PATCH.zip.
+  3. Giai nen ZIP vao thang THU MUC GOC V13.4 (thu muc co package.json).
+  4. Chon "Replace the files in the destination" neu Windows hoi ghi de.
+  5. Trong PowerShell tai thu muc du an, chay: npm run dev
+
+NEU MUON CAI MOI:
+  Tai Eternal_Legion_V13_5_Both_Modes_Harder_FULL_VSCode.zip.
+  Giai nen vao thu muc rieng; mo thu muc co package.json bang VS Code.
+  Chay npm run dev.
+
+NEU GAP LOI PORT 5173 DA BI CHIEM:
+  $env:PORT=5174
+  npm run dev
+
+KIEM TRA TU DONG:
+  npm test
+  npm run build
+
+GHI NHO:
+  - Endless AI tang 25% so voi Endless V13.4.
+  - PvE AI tang RIENG 20% so voi PvE V13.4, khong phai 50%.
+  - Khong doi gia Shop, vang, so o, qua cau, huy chuong, tuong hay anh.
+  - Neu dang choi do, save cu van duoc giu.
+  - Khi thua van danh lai dung ai va dung doi AI nhu truoc.

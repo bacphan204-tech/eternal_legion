@@ -1,0 +1,34 @@
+ETERNAL LEGION V13.3 — PVE 20 CÚP / 1 HUY CHƯƠNG
+
+Chọn 1 trong 2 cách:
+
+A. BẢN VÁ (PATCH): Dành cho V13.2 đã hoạt động tốt.
+   1. Dừng terminal đang chạy npm run dev bằng Ctrl+C.
+   2. SAO LƯU toàn bộ thư mục dự án V13.2 hiện tại.
+   3. Giải nén bản vá V13.3. Vào bên trong thư mục PATCH.
+   4. Chép toàn bộ file bên trong vào THƯ MỤC GỐC dự án V13.2,
+      là nơi có app.js, index.html, package.json.
+   5. Khi Windows hỏi, chọn THAY THẾ FILE TRÙNG TÊN.
+      Không xóa thư mục assets và audio-preview-v126.
+   6. Chạy npm run dev; nếu thấy giao diện cũ, nhấn Ctrl+F5.
+
+B. BẢN ĐẦY ĐỦ (FULL): Giải nén thành một thư mục riêng,
+   mở thư mục trong VS Code và chạy npm run dev.
+
+Nếu báo cổng 5173 đang dùng: dùng cổng 5174 bằng cách chạy
+   $env:PORT=5174
+   npm run dev
+Sau đó vào http://localhost:5174
+
+QUY TẮC V13.3
+- Endless đã chốt không thay đổi chiến đấu và kinh tế.
+- PvE bắt đầu 2 tướng, thắng 20 trận lấy 20 cúp đổi 1 huy chương.
+- 10 lần thua cộng dồn mà chưa đủ 20 cúp: dừng, không có huy chương.
+- Thua vẫn có vàng, không có cúp/cầu, đánh lại cùng AI.
+- AI ban đầu mạnh hơn Endless 25%; tiến độ phát triển nhanh hơn.
+- PvE và Endless lưu đội hình, vàng, đồ, Shop và mở ô riêng biệt.
+- Chỉ khi hoàn thành cả trận mới được chuyển chế độ.
+- NEXT WAVE/AUTO WIN còn để thử nghiệm, kỷ lục gắn nhãn TEST.
+- Boss và PvP chưa được mở trong V13.3.
+
+HỒ SƠ CŨ: không xóa hồ sơ trong game, không cần chơi Endless từ ải 1.

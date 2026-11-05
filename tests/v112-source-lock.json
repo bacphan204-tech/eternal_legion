@@ -1,0 +1,422 @@
+[
+  {
+    "id": "w2-01",
+    "file": "items-v112/v112_w2-01.webp",
+    "sheet": "s1",
+    "panel": 1,
+    "source_file": "bộ_icon_trang_bị_cấp_2.png",
+    "source_crop": [
+      61,
+      244,
+      269,
+      474
+    ],
+    "sha256": "f8d98189d7ad2d201c36b7292c6df866e6eee90ca2f043d5009ed650409fa384"
+  },
+  {
+    "id": "w2-02",
+    "file": "items-v112/v112_w2-02.webp",
+    "sheet": "s1",
+    "panel": 2,
+    "source_file": "bộ_icon_trang_bị_cấp_2.png",
+    "source_crop": [
+      330,
+      244,
+      538,
+      474
+    ],
+    "sha256": "52ee70ed897f3a6962842a6cb9aa200fbe36aa15dd5431089563b4ce5197f128"
+  },
+  {
+    "id": "w2-03",
+    "file": "items-v112/v112_w2-03.webp",
+    "sheet": "s1",
+    "panel": 3,
+    "source_file": "bộ_icon_trang_bị_cấp_2.png",
+    "source_crop": [
+      600,
+      244,
+      808,
+      474
+    ],
+    "sha256": "e7196c98b4112532766cee2da65eaaa5e00988204e511c34b07b14747e066ec8"
+  },
+  {
+    "id": "w2-04",
+    "file": "items-v112/v112_w2-04.webp",
+    "sheet": "s1",
+    "panel": 4,
+    "source_file": "bộ_icon_trang_bị_cấp_2.png",
+    "source_crop": [
+      871,
+      244,
+      1079,
+      474
+    ],
+    "sha256": "605c5a2207a5f0e8ca05d2b489136aadbd29654ffe628c0b37b1406510e75653"
+  },
+  {
+    "id": "w2-05",
+    "file": "items-v112/v112_w2-05.webp",
+    "sheet": "s1",
+    "panel": 5,
+    "source_file": "bộ_icon_trang_bị_cấp_2.png",
+    "source_crop": [
+      1142,
+      244,
+      1350,
+      474
+    ],
+    "sha256": "cab9016ba8ecda2280f99ab61be53378bbdb93d9039af5e1f4e214ab8933a9c7"
+  },
+  {
+    "id": "w2-06",
+    "file": "items-v112/v112_w2-06.webp",
+    "sheet": "s1",
+    "panel": 6,
+    "source_file": "bộ_icon_trang_bị_cấp_2.png",
+    "source_crop": [
+      61,
+      613,
+      269,
+      846
+    ],
+    "sha256": "44cc32fd9ece644bc4cb81baa982942e4773015b43750a8a9ecf24c45b83c0aa"
+  },
+  {
+    "id": "w2-07",
+    "file": "items-v112/v112_w2-07.webp",
+    "sheet": "s1",
+    "panel": 7,
+    "source_file": "bộ_icon_trang_bị_cấp_2.png",
+    "source_crop": [
+      330,
+      613,
+      538,
+      846
+    ],
+    "sha256": "bb693bd252578c862d47a9103f9cbbf1f8b42d1eb880aec4af8faac1c67d1366"
+  },
+  {
+    "id": "w2-08",
+    "file": "items-v112/v112_w2-08.webp",
+    "sheet": "s1",
+    "panel": 8,
+    "source_file": "bộ_icon_trang_bị_cấp_2.png",
+    "source_crop": [
+      600,
+      613,
+      808,
+      846
+    ],
+    "sha256": "82e7f938f7879bbc79c77536337f0ddcc3665b12352f2b6df3f6430ba61b4077"
+  },
+  {
+    "id": "w2-09",
+    "file": "items-v112/v112_w2-09.webp",
+    "sheet": "s1",
+    "panel": 9,
+    "source_file": "bộ_icon_trang_bị_cấp_2.png",
+    "source_crop": [
+      871,
+      613,
+      1079,
+      846
+    ],
+    "sha256": "8178345f9b77ae3387d324ee3bef51d123b8fc0521fb43be1b065d98154ebc6e"
+  },
+  {
+    "id": "w2-10",
+    "file": "items-v112/v112_w2-10.webp",
+    "sheet": "s1",
+    "panel": 10,
+    "source_file": "bộ_icon_trang_bị_cấp_2.png",
+    "source_crop": [
+      1142,
+      613,
+      1350,
+      846
+    ],
+    "sha256": "6c7af8b26ef5eb329dedd4385ab0c61151b25f20067de9cc476be33744c00ddd"
+  },
+  {
+    "id": "w2-11",
+    "file": "items-v112/v112_w2-11.webp",
+    "sheet": "s2",
+    "panel": 1,
+    "source_file": "bộ_trang_bị_cấp_2_eternal_legion.png",
+    "source_crop": [
+      61,
+      225,
+      269,
+      456
+    ],
+    "sha256": "3d28d776682b143c50620893a4f89f42617a11e6ee982756d9c62e48cb6f668b"
+  },
+  {
+    "id": "w2-12",
+    "file": "items-v112/v112_w2-12.webp",
+    "sheet": "s2",
+    "panel": 2,
+    "source_file": "bộ_trang_bị_cấp_2_eternal_legion.png",
+    "source_crop": [
+      330,
+      225,
+      538,
+      456
+    ],
+    "sha256": "de7f42352c57108c19bf89f2b63d0733fc444889be10deeb1586d6aa9cb2cb09"
+  },
+  {
+    "id": "a2-01",
+    "file": "items-v112/v112_a2-01.webp",
+    "sheet": "s2",
+    "panel": 3,
+    "source_file": "bộ_trang_bị_cấp_2_eternal_legion.png",
+    "source_crop": [
+      600,
+      225,
+      808,
+      456
+    ],
+    "sha256": "ce2e6007fe9bfc99911f7c8752c5162003f7ebdb40634a385ab6813eb1a73ef5"
+  },
+  {
+    "id": "a2-02",
+    "file": "items-v112/v112_a2-02.webp",
+    "sheet": "s2",
+    "panel": 4,
+    "source_file": "bộ_trang_bị_cấp_2_eternal_legion.png",
+    "source_crop": [
+      871,
+      225,
+      1079,
+      456
+    ],
+    "sha256": "3844aa4e51b2d68ab6027a54d5cff553112e34925e1689c4a4a33ac323949df7"
+  },
+  {
+    "id": "a2-03",
+    "file": "items-v112/v112_a2-03.webp",
+    "sheet": "s2",
+    "panel": 5,
+    "source_file": "bộ_trang_bị_cấp_2_eternal_legion.png",
+    "source_crop": [
+      1142,
+      225,
+      1350,
+      456
+    ],
+    "sha256": "5c32a4a785406d79cfd148519c40b4ed5538d58496c12308e63ac861ac931cf8"
+  },
+  {
+    "id": "a2-04",
+    "file": "items-v112/v112_a2-04.webp",
+    "sheet": "s2",
+    "panel": 6,
+    "source_file": "bộ_trang_bị_cấp_2_eternal_legion.png",
+    "source_crop": [
+      61,
+      611,
+      269,
+      840
+    ],
+    "sha256": "5ffca7ae45f05a44be0e5dace2454a5155fa62e902f193677b8bd2b7e2222f78"
+  },
+  {
+    "id": "a2-05",
+    "file": "items-v112/v112_a2-05.webp",
+    "sheet": "s2",
+    "panel": 7,
+    "source_file": "bộ_trang_bị_cấp_2_eternal_legion.png",
+    "source_crop": [
+      330,
+      611,
+      538,
+      840
+    ],
+    "sha256": "ae890d9872a3f96ffa10d31f4efb102275af1333d93832f3a96c149efda7b7f3"
+  },
+  {
+    "id": "a2-06",
+    "file": "items-v112/v112_a2-06.webp",
+    "sheet": "s2",
+    "panel": 8,
+    "source_file": "bộ_trang_bị_cấp_2_eternal_legion.png",
+    "source_crop": [
+      600,
+      611,
+      808,
+      840
+    ],
+    "sha256": "aed3e034b18e91ae9a5e26ed0874851270c94d1bc530adb8c809d2e562ce000e"
+  },
+  {
+    "id": "a2-07",
+    "file": "items-v112/v112_a2-07.webp",
+    "sheet": "s2",
+    "panel": 9,
+    "source_file": "bộ_trang_bị_cấp_2_eternal_legion.png",
+    "source_crop": [
+      871,
+      611,
+      1079,
+      840
+    ],
+    "sha256": "6b25f30e90327048b378b26e21e7c98454e32aac14ea5c65204edc5de2a1e9d5"
+  },
+  {
+    "id": "a2-08",
+    "file": "items-v112/v112_a2-08.webp",
+    "sheet": "s2",
+    "panel": 10,
+    "source_file": "bộ_trang_bị_cấp_2_eternal_legion.png",
+    "source_crop": [
+      1142,
+      611,
+      1350,
+      840
+    ],
+    "sha256": "48bdd78365d67a01cdc7126cae25deb67dc967d4f5958cdfcab6fc78cc78f7b7"
+  },
+  {
+    "id": "a2-09",
+    "file": "items-v112/v112_a2-09.webp",
+    "sheet": "s3",
+    "panel": 1,
+    "source_file": "bảng_icon_vật_phẩm_eternal_legion.png",
+    "source_crop": [
+      61,
+      268,
+      269,
+      478
+    ],
+    "sha256": "dadfbe3b54a72e26586c567a47563961ead6bef20b5d740bef4ebd571dd2c9dc"
+  },
+  {
+    "id": "c2-01",
+    "file": "items-v112/v112_c2-01.webp",
+    "sheet": "s3",
+    "panel": 2,
+    "source_file": "bảng_icon_vật_phẩm_eternal_legion.png",
+    "source_crop": [
+      330,
+      268,
+      538,
+      478
+    ],
+    "sha256": "8a191ff3f8b45bcfe4a4a107f7288bb31c61e8ffe226ce047f02cdfd1851dea2"
+  },
+  {
+    "id": "c2-02",
+    "file": "items-v112/v112_c2-02.webp",
+    "sheet": "s3",
+    "panel": 3,
+    "source_file": "bảng_icon_vật_phẩm_eternal_legion.png",
+    "source_crop": [
+      600,
+      268,
+      808,
+      478
+    ],
+    "sha256": "113ea4dcaf765294afa586cae95f32d8c55f907528fa204df07738d8fe886682"
+  },
+  {
+    "id": "c2-03",
+    "file": "items-v112/v112_c2-03.webp",
+    "sheet": "s3",
+    "panel": 4,
+    "source_file": "bảng_icon_vật_phẩm_eternal_legion.png",
+    "source_crop": [
+      871,
+      268,
+      1079,
+      478
+    ],
+    "sha256": "62ff395d8656c783ebb25a80d8b3139907300648539029647a836dbe99d0e0c0"
+  },
+  {
+    "id": "c2-04",
+    "file": "items-v112/v112_c2-04.webp",
+    "sheet": "s3",
+    "panel": 5,
+    "source_file": "bảng_icon_vật_phẩm_eternal_legion.png",
+    "source_crop": [
+      1142,
+      268,
+      1350,
+      478
+    ],
+    "sha256": "d3731d0353602d68a99c1051bb52beba637f712227f74a7bcf7a32537a4bdb4d"
+  },
+  {
+    "id": "c2-05",
+    "file": "items-v112/v112_c2-05.webp",
+    "sheet": "s3",
+    "panel": 6,
+    "source_file": "bảng_icon_vật_phẩm_eternal_legion.png",
+    "source_crop": [
+      61,
+      612,
+      269,
+      832
+    ],
+    "sha256": "149ca51d883c14a7e0c91f45e8293a4d37bd917d14d24cdab111ce212b2c6162"
+  },
+  {
+    "id": "c2-06",
+    "file": "items-v112/v112_c2-06.webp",
+    "sheet": "s3",
+    "panel": 7,
+    "source_file": "bảng_icon_vật_phẩm_eternal_legion.png",
+    "source_crop": [
+      330,
+      612,
+      538,
+      832
+    ],
+    "sha256": "ede85f823bdef99b4488c9576ee87e0834108c38624aae06579ddb2845ce1d8f"
+  },
+  {
+    "id": "c2-07",
+    "file": "items-v112/v112_c2-07.webp",
+    "sheet": "s3",
+    "panel": 8,
+    "source_file": "bảng_icon_vật_phẩm_eternal_legion.png",
+    "source_crop": [
+      600,
+      612,
+      808,
+      832
+    ],
+    "sha256": "bd83c7a9bbce0ef91ffd34fc88ac47c88969c03aee3d77eee5676bb8e33ed4c9"
+  },
+  {
+    "id": "c2-08",
+    "file": "items-v112/v112_c2-08.webp",
+    "sheet": "s3",
+    "panel": 9,
+    "source_file": "bảng_icon_vật_phẩm_eternal_legion.png",
+    "source_crop": [
+      871,
+      612,
+      1079,
+      832
+    ],
+    "sha256": "d79daed2c29cad7026cf8045d2dce7d38ca4df0b2e373a8c54b3e2d11854b207"
+  },
+  {
+    "id": "c2-09",
+    "file": "items-v112/v112_c2-09.webp",
+    "sheet": "s3",
+    "panel": 10,
+    "source_file": "bảng_icon_vật_phẩm_eternal_legion.png",
+    "source_crop": [
+      1142,
+      612,
+      1350,
+      832
+    ],
+    "sha256": "cbf80da8259fabf56d2a2d1828bcfad5ff4f4fdf2327cc3cec3fc4d63aecce58"
+  }
+]

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eternal Legion 11.6 — Bảng duyệt hiệu ứng</title>
+<style>
+body{margin:0;background:radial-gradient(circle at 50% -10%,#25324b,#101522 57%,#0c0e17);color:#eee4d1;font:15px Inter,Arial,sans-serif}
+main{max-width:1250px;margin:auto;padding:22px 18px 24px}
+h1{margin:0 0 8px;color:#ffe2a0;font:700 27px Georgia,serif}
+p{color:#c8d0df;line-height:1.6;margin:0 0 16px}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+button{background:#26374c;border:1px solid #99b6c0;border-radius:7px;color:#efffff;font-size:14px;font-weight:700;padding:8px 14px;cursor:pointer}
+button[aria-pressed="true"]{background:#386a61;border-color:#c5ffdc}
+.viewport{overflow:auto;border:1px solid #78684a;border-radius:12px;background:#101928;box-shadow:0 8px 42px #050813cc}
+canvas{display:block;width:100%;min-width:1000px;height:auto}
+.foot{font-size:12px;color:#aebbcf;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Eternal Legion V11.6 — Duyệt bộ hiệu ứng trước khi nhân sang 25 lính</h1>
+<p>Sáu hiệu ứng độc lập được vẽ theo phong cách fantasy của bộ lính đã duyệt. Chế độ 1× thể hiện kích thước thật khi game dùng canvas 1280×720; chế độ 2× để quan sát chi tiết nét tranh. Mẫu không thay đổi sát thương hay nhịp đánh.</p>
+<div class="controls" id="controls">
+<button data-scale="1" aria-pressed="true">1× — kích thước game</button>
+<button data-scale="1.5" aria-pressed="false">1,5×</button>
+<button data-scale="2" aria-pressed="false">2× — soi chi tiết</button>
+</div>
+<div class="viewport"><canvas id="preview" width="1200" height="630"></canvas></div>
+<p class="foot">Khi duyệt xong, mở bản game chính và kiểm tra hiệu ứng này trong giao chiến 5v5 ở tốc độ 1×. Dùng nút THỬ HEAL để chủ động thấy hồi máu.</p>
+</main>
+<script src="vfx-v116.js"></script>
+<script>
+(()=>{'use strict';
+ const catalog=window.EL_VFX.ASSETS,canvas=document.getElementById('preview'),ctx=canvas.getContext('2d');
+ const samples=[
+  ['arrow','CUNG THỦ TINH LÂM','Mũi tên thép lớn, có lông và thân gỗ'],
+  ['fireball','PHÁP SƯ HỎA ẤN','Cầu lửa có lõi nóng và đuôi cháy'],
+  ['holy','TẾ SƯ — TẤN CÔNG','Tinh thể tím, mạ vàng, khác hồi máu'],
+  ['heal','TẾ SƯ — HỒI MÁU','Ngọc xanh lá, lá cây và ánh ngọc'],
+  ['sword','KIẾM BINH VỆ QUỐC','Đường chém bạc đỏ, cảm giác va kim loại'],
+  ['shield','HỘ VỆ KHIÊN THÀNH','Lực đẩy khiên xanh-vàng, khối rõ']
+ ];
+ let scale=1,paused=false;
+ const imgs={};for(const [key] of samples){const img=new Image();img.src='assets/'+catalog[key].file;imgs[key]=img;}
+ function paint(t){ctx.clearRect(0,0,1200,630);const sec=t/1000;
+  for(let i=0;i<samples.length;i++){
+   const [key,title,desc]=samples[i],a=catalog[key],im=imgs[key],col=i%2,row=Math.floor(i/2),left=col*600+14,top=row*210+12;
+   ctx.fillStyle='#1c2436';ctx.fillRect(left,top,573,194);ctx.strokeStyle='#52627f';ctx.strokeRect(left+.5,top+.5,572,193);
+   ctx.fillStyle='#ffe3ad';ctx.font='bold 18px Georgia';ctx.fillText(title,left+20,top+28);
+   ctx.fillStyle='#a4bad1';ctx.font='13px Arial';ctx.fillText(desc,left+20,top+51);
+   ctx.strokeStyle='#4b607f';ctx.beginPath();ctx.moveTo(left+20,top+140);ctx.lineTo(left+550,top+140);ctx.stroke();
+   if(!im.complete||!im.naturalWidth)continue;
+   const isMove=a.kind==='projectile',period=2.35,phase=(sec+i*.26)%period/period;
+   const x=isMove?left+130+phase*320:left+300,
+         y=top+114+(isMove?Math.sin(phase*Math.PI)*-13:0),
+         zoom=scale*(isMove?1:.9+.13*Math.sin(sec*6)),[sx,sy,sw,sh]=a.source,w=a.w*zoom,h=a.h*zoom;
+   ctx.save();if(!isMove)ctx.globalAlpha=.65+.35*Math.abs(Math.sin(sec*4));
+   ctx.drawImage(im,sx,sy,sw,sh,x-w/2,y-h/2,w,h);ctx.restore();
+   ctx.fillStyle='#7286a1';ctx.font='11px Arial';ctx.fillText(`${a.w} × ${a.h} px @ 1×`,left+20,top+175);
+  }
+  requestAnimationFrame(paint);
+ }
+ document.querySelectorAll('button[data-scale]').forEach(b=>b.onclick=()=>{scale=Number(b.dataset.scale);document.querySelectorAll('button[data-scale]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));});
+ requestAnimationFrame(paint);
+})();
+</script>
+</body>
+</html>

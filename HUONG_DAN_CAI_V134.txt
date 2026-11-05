@@ -1,0 +1,33 @@
+ETERNAL LEGION V13.4 - CAI DAT
+==============================
+
+GOI 1: Eternal_Legion_V13_4_Random_Harder_PATCH.zip
+  - Chi chua nhung tep thay doi tu ban V13.3.
+  - Giai nen PATCH vao thu muc du an V13.3 dang dung.
+  - Khi Windows hoi co ghi de tep trung ten hay khong, chon
+    "Replace the files in the destination".
+  - KHONG xoa thu muc assets, node_modules (neu co), save game tren trinh duyet.
+
+GOI 2: Eternal_Legion_V13_4_Random_Harder_FULL_VSCode.zip
+  - Ban day du. Giai nen vao MOT thu muc rieng, khong can ban V13.3.
+  - Mo thu muc chua package.json bang VS Code.
+
+KHOI DONG:
+  npm run dev
+  Mo dia chi localhost ma Terminal in ra (thuong la http://localhost:5173).
+
+NEU PORT 5173 DA DUOC SU DUNG, tren PowerShell:
+  $env:PORT=5174
+  npm run dev
+
+KIEM TRA:
+  npm test
+  npm run build
+
+SAU KHI CAP NHAT:
+  - Neu dang choi do, doi hinh cua Endless / PvE DUOC GIU NGUYEN.
+  - De xem hai tuong khau dau ngau nhien: vao Cai dat -> Choi lai tu ai 1.
+  - Moi lan choi lai, tuong ban dau thay doi. AI PvE cung duoc boc lai.
+  - Thua van danh lai dung ai va dung doi AI; khong tang do kho khi thua.
+  - PvE du 20 cup nhan huy chuong; thua 10 lan la ket thuc.
+  - Endless AI, shop, kho do va hieu ung cu giu nguyen.

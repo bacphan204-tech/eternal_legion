@@ -1,0 +1,37 @@
+ETERNAL LEGION — DANH SÁCH KIỂM TRA BẢN FULL PVP
+
+ĐÃ KIỂM TRA TRONG MÃ NGUỒN VÀ BỘ TEST TỰ ĐỘNG
+
+[OK] 30 tướng, 5 linh thú, 95 trang bị, 65 công thức giữ nguyên.
+[OK] Đấu trường 16 × 16, tổng 256 ô.
+[OK] Chủ phòng và khách bắt đầu với cùng hai tướng, vị trí và 30 vàng.
+[OK] Hai người phải khóa đội hình trước khi cùng chiến đấu.
+[OK] Chỉ kết luận thắng/thua khi đội tướng chính của một bên hết sạch HP.
+[OK] Cả hai bên hết tướng: hòa. Kết quả hai máy cần thống nhất.
+[OK] Cả chủ phòng và khách đều bấm sang ải tiếp theo được.
+[OK] Thua 3 ải liên tục: thưởng thêm 15% vàng ở ải sau,
+     tiếp tục đến khi thắng; hòa không xóa chuỗi thua.
+[OK] PvP chỉ tốc độ 1×; các chế độ riêng vẫn có thể dùng 2×.
+[OK] Bấm rời phòng: xác nhận xử thua và xóa phòng.
+[OK] Tab đóng/mất tín hiệu: sau 30 giây xử thua nếu đối thủ còn online.
+[OK] Chạy nền vẫn giữ tín hiệu và mô phỏng giao tranh.
+[OK] Mở lại trang không tự ép vào phòng PvP cũ.
+[OK] Font chữ Việt ở tiêu đề và bảng xếp hạng được thống nhất.
+[OK] Không có nút test, thắng nhanh, chuyển ải test, nút xem đồ phụ.
+[OK] Ghi chú người chơi rút gọn, không hiển thị khóa máy chủ.
+[OK] Cấu hình Vercel xuất bản thư mục dist tĩnh.
+[OK] npm test: 213/213. npm run build: thành công.
+
+CẦN TỰ KIỂM THỬ THẬT SAU KHI CHẠY SQL
+
+[ ] SQL Editor: lần lượt thực hiện các migration theo hướng dẫn.
+[ ] Hai trình duyệt riêng: khóa đội, đánh hết máu, nhận cùng kết quả.
+[ ] Chuyển Chrome sang nền: hai bên tiếp tục đánh và gửi tín hiệu.
+[ ] Đóng hẳn một cửa sổ Chrome: phía còn lại nhận thắng sau ~30 giây.
+[ ] F5/mở lại game: không tự vào PvP; tiến trình PvE/Endless còn nguyên.
+[ ] Chạy thử bản dist trên Vercel trước khi công khai.
+
+LƯU Ý
+Nếu hệ điều hành đóng băng hoàn toàn tab chạy nền, JavaScript không thể
+cam kết gửi tín hiệu liên tục. Server sẽ xem mất heartbeat trên 30 giây là
+mất kết nối. SQL và hai thiết bị thật chưa được xác nhận từ máy của bạn.

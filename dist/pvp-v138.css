@@ -1,0 +1,66 @@
+/* V13.8: topbar must remain BEHIND the front-page artwork.
+   V13.7 raised the topbar to z-index:35, while intro remained z-index:30. */
+.app>.intro{z-index:110!important}
+.app>.intro.hidden{display:none!important}
+.pvp-room-open{border:1px solid #d4a665;background:linear-gradient(#513d59,#28203e);color:#fce0ac;font:800 11px/1.2 Cinzel,Georgia,serif;letter-spacing:.5px;padding:9px 11px;border-radius:8px;white-space:nowrap}
+.pvp-room-open.hidden{display:none!important}
+#speedBtn.pvp-locked{display:none!important}
+.pvp-layer{position:absolute;inset:0;z-index:120;background:radial-gradient(ellipse at 50% 15%,#28304dbb,#070812e9 76%);backdrop-filter:blur(6px);overflow:auto;display:flex;align-items:center;justify-content:center;padding:36px 20px;color:#e8dbea}
+.pvp-layer.hidden{display:none!important}
+.pvp-layer .hidden{display:none!important}
+.pvp-lobby-card{width:min(1040px,98vw);max-height:94vh;overflow:auto;border:1px solid #dbb476;border-radius:16px;background:linear-gradient(145deg,#30203e,#19162c 60%,#111221);box-shadow:0 28px 100px #000d,inset 0 0 0 3px #d4a66518,inset 0 1px #fff9d055;padding:25px}
+.pvp-lobby-head{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #826187;padding:0 0 19px;margin-bottom:20px}
+.pvp-lobby-head small{font:800 10px/1.3 system-ui,Arial;letter-spacing:1.7px;color:#d8aa72}
+.pvp-lobby-head h2{font:800 30px/1.3 Cinzel,Georgia,serif;color:#ffe1a6;letter-spacing:1px;margin:5px 0}
+.pvp-lobby-head p{font:500 12px system-ui,Arial;color:#c2afd1;margin:0}
+#pvpClose{width:38px;height:38px;flex:none;border:1px solid #b99272;border-radius:7px;background:#28203e;color:#f7e0c6;font:700 18px Arial}
+.pvp-lobby-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(250px,.88fr);gap:22px}
+.pvp-lobby-primary{min-width:0}
+.pvp-lobby-primary h3,.pvp-lobby-ranking h3{font:800 16px/1.3 Cinzel,Georgia,serif;color:#f4d29b;margin:0 0 16px;letter-spacing:.4px}
+.pvp-lobby-primary label{display:block;font:800 10px system-ui,Arial;color:#d9b787;letter-spacing:1px;margin:13px 0 6px}
+.pvp-lobby-primary input{min-height:41px;width:100%;min-width:0;border:1px solid #876b93;border-radius:7px;padding:10px 12px;color:#fff6e7;background:#1b1a2d;font:500 13px system-ui,Arial}
+.pvp-lobby-primary input:focus{outline:2px solid #d8b77d;outline-offset:1px}
+.pvp-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+.pvp-buttons button,.pvp-inline button,.pvp-room-main button,.pvp-lobby-ranking button{min-height:37px;border:1px solid #a58c9a;border-radius:7px;background:#352942;color:#ffefda;padding:9px 12px;cursor:pointer;font:800 11px/1.2 system-ui,Arial;letter-spacing:.2px}
+.pvp-buttons button.pvp-primary{background:linear-gradient(#c39859,#845d36);border-color:#f8d49a;color:#1c1322}
+.pvp-buttons button.pvp-danger{background:#702e44;border-color:#d18c8d}
+.pvp-buttons button:hover,.pvp-inline button:hover,.pvp-room-main button:hover,.pvp-lobby-ranking button:hover{filter:brightness(1.13)}
+.pvp-inline{display:flex;gap:8px;align-items:center}
+.pvp-inline button{flex:none}
+.pvp-lobby-primary hr{border:0;border-top:1px solid #56445c;margin:20px 0}
+.pvp-note,.pvp-setup p,.pvp-lobby-ranking p{color:#c9bcd0;font:500 12px/1.55 system-ui,Arial}
+.pvp-lobby-main .pvp-note a{color:#ffdb9d;text-decoration:underline}
+.pvp-room-main strong{font-size:20px;color:#fff3bf;letter-spacing:2px}
+.pvp-room-main p{border-left:2px solid #b79269;margin:12px 0;padding:6px 10px;font:600 13px/1.4 system-ui,Arial}
+.pvp-status{min-height:35px;display:flex;align-items:center;margin:16px 0 0;border:1px solid #5f745d;background:#2232297d;border-radius:7px;padding:10px;color:#d9fad6;font:600 12px/1.45 system-ui,Arial}
+.pvp-status.error{border-color:#bf6776;background:#4d25367d;color:#ffe1e2}
+.pvp-lobby-ranking{border:1px solid #695674;border-radius:11px;background:#130f2290;padding:16px;max-height:62vh;overflow:auto}
+.pvp-lobby-ranking h3{font-size:15px}
+.pvp-lobby-ranking>small{display:block;color:#a397b3;font-size:10px;line-height:1.4;margin-top:14px}
+.pvp-rank-list{margin-top:16px;display:grid;gap:7px}
+.pvp-rank-row{display:flex;flex-direction:column;gap:4px;padding:9px 10px;border:1px solid #554a65;border-radius:7px;background:linear-gradient(95deg,#382947,#201b32)}
+.pvp-rank-row strong{color:#f9dda3;font-size:12px}
+.pvp-rank-row span{font:600 11px system-ui,Arial;color:#c7bdce}
+.pvp-setup code{color:#fff0b4}
+@media(max-width:800px){.pvp-layer{padding:12px 7px}.pvp-lobby-card{padding:15px;max-height:calc(100vh - 14px)}.pvp-lobby-grid{grid-template-columns:1fr}.pvp-lobby-ranking{max-height:230px}.pvp-lobby-head h2{font-size:23px}.pvp-room-open{font-size:9px;padding:7px}}
+
+/* Use one full Vietnamese font for arena headings: Cinzel/Georgia fallback
+   splits accented glyphs across fonts on some Windows browser profiles. */
+.app .pvp-lobby-head h2,.app .pvp-lobby-primary h3,.app .pvp-lobby-ranking h3,
+.app .leaderboard-head h2,.app .panel h2,.app .v8head h2,
+.app .battle-tag,.app .play-btn,.app .enter-btn,.app .arena-message,
+.app .modal-card h2,.app .hero-title strong,.app .dock-title,
+.app .v137-mode-help h3,.app .game-confirm-card h2,
+.app .command-label,.app .pvp-room-open,.app .mode-picker-copy strong,
+.app .stage-header,.app .shop-inspector,.app .ranking-entry,
+.app .v8codex h3,.app .v13-help h3{
+ font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif!important;
+ letter-spacing:0!important;
+ font-kerning:normal;
+ font-variant-ligatures:none;
+}
+.app .pvp-layer h2,.app .pvp-layer h3,.app .pvp-layer p,.app .pvp-layer button{
+ letter-spacing:0!important;
+ overflow-wrap:normal;
+ word-break:normal;
+}

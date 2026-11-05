@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eternal Legion V12.6 · Duyệt 14 âm sửa lại</title>
+<style>
+:root{font-family:system-ui,"Segoe UI",Arial,sans-serif;color:#f4e7cb;background:#11101b;--line:#b38a56;--gold:#f2ce8d}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 18% 0%,#443048,#1a1527 50%,#0c0c17)}
+header{position:sticky;z-index:2;top:0;background:#151320f6;box-shadow:0 8px 25px #05030d88;border-bottom:2px solid #a87648;padding:15px min(4vw,50px)}
+h1{font:700 clamp(21px,2.9vw,34px) Georgia,serif;color:#ffe2aa;margin:0 0 7px}p{font-size:13px;line-height:1.6;color:#d7c7d9;margin:5px 0 8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:11px 0 5px}
+button,.library a{cursor:pointer;border:1px solid var(--line);color:#fff0cc;background:#3b2d42;font-weight:800;font-size:11px;border-radius:6px;padding:8px 11px;text-decoration:none}
+button:hover,.library a:hover{background:#7c593f}button:focus-visible,a:focus-visible{outline:2px solid #ffe4a2}
+input[type=range]{accent-color:#eec188;vertical-align:middle}.toolbar label{font-size:11px;font-weight:750;color:#e0c9bd}
+.count{font-size:12px;font-weight:900;color:#ffe2a2}#now{font-size:11px;min-height:18px;color:#facd87}
+main{padding:22px min(4vw,50px) 45px;max-width:1500px;margin:auto}
+.notice{border:1px solid #756187;background:linear-gradient(125deg,#372b45,#242035);border-radius:8px;padding:11px 14px;font-size:12px;line-height:1.7;color:#eedfdb}
+h2{font:700 22px Georgia,serif;margin:30px 0 12px;color:#f0c98d}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(305px,1fr));gap:10px}
+.sound{min-height:78px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#2d253c,#191728);border:1px solid #705676;border-radius:8px;padding:10px}
+.sound.selected{border-color:#caac72;background:#3b313d}.sound.playing{box-shadow:0 0 0 1px #edc981,0 0 18px #ffbf7040}.approval-state{font-size:9px!important;color:#b7d6be;line-height:1.5}
+.sound-text{display:flex;flex-direction:column;gap:5px;max-width:55%;font-size:12px;color:#f6eae0}.sound-text .id{font-size:10px;letter-spacing:.8px;color:var(--gold)}
+.sound-controls{display:flex;align-items:center;gap:5px}.sound-controls button{padding:7px 8px}.sound-controls label{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;color:#d6c7dc;cursor:pointer}
+.sound-controls input{accent-color:#deb46d;width:17px;height:17px}.library{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.footer{font-size:11px;color:#c1b5ca;margin:28px 0;line-height:1.65}
+@media(max-width:650px){header{position:static}.sound-text{max-width:56%}.toolbar{gap:8px}}
+</style></head><body>
+<header><h1>ETERNAL LEGION · PHÒNG DUYỆT ÂM THANH V12.6</h1>
+<p><strong>Giữ nguyên chính xác 21 mã đã duyệt</strong>, gồm cả hai bản nhạc nền. Chỉ <strong>14 hiệu ứng chưa đạt</strong> được phối lại theo hướng dịu hơn, rõ hành động hơn; mỗi mã vẫn chỉ có một bản.</p>
+<div class="toolbar"><button id="stop">■ DỪNG NGHE</button><label>ÂM HIỆU ỨNG <input id="sfxVolume" type="range" min="0" max="100" value="68"> <b id="sfxNum">68%</b></label><label>NHẠC NỀN <input id="musicVolume" type="range" min="0" max="100" value="22"> <b id="musicNum">22%</b></label><button id="copy">SAO CHÉP CÁC MÃ ĐÃ DUYỆT</button><button id="clear">BỎ CHỌN</button><span id="selectedCount" class="count">21 / 35 ĐÃ DUYỆT</span></div><div id="now" aria-live="polite"></div>
+</header>
+<main><div class="notice"><b>Hướng dẫn:</b> bấm NGHE để thử từng âm; bấm lần nữa để dừng. Hai bản nhạc nền gốc đã được duyệt, mỗi bản dài 120 giây và tự lặp khi nghe riêng. <b>Trong game</b>, hai bản sẽ luân phiên theo khoảng thời gian <b>5 phút/bản</b>, với hai công tắc và hai thanh âm lượng độc lập tại nút ♫ hoặc Cài đặt. Mặc định nhạc 22%, hiệu ứng 68%. 14 âm vừa làm lại đang cho thử nghiệm trong game nhưng vẫn chờ mày chốt chất lượng.</div>
+<div id="list"></div>
+<h2>Thư viện âm thanh thu thật để thay bằng bản chuyên nghiệp nếu cần</h2>
+<p>Các bản thử ở trên được tạo nguyên bản bằng tổng hợp và phối âm; <b>không phải bản thu âm thanh thực</b>. Muốn cảm giác kiếm, áo giáp, động vật chân thật hơn nữa, có thể thay bằng tệp trong các thư viện dưới đây sau khi tải bộ có giấy phép phù hợp.</p>
+<div class="library"><a href="https://kenney.nl/assets/interface-sounds" target="_blank" rel="noopener noreferrer">KENNEY · Interface CC0</a><a href="https://kenney.nl/assets/rpg-audio" target="_blank" rel="noopener noreferrer">KENNEY · RPG CC0</a><a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener noreferrer">KENNEY · Impact CC0</a><a href="https://opengameart.org/content/interface-sounds" target="_blank" rel="noopener noreferrer">OpenGameArt · Interface CC0</a></div>
+<div class="footer">V12.6 giữ nguyên 21 âm đã chốt. 14 hiệu ứng mới là bản sửa đang chờ nghe duyệt, hiện cũng được nối vào game để thử ngữ cảnh chiến đấu. Toàn bộ là phối âm tổng hợp; chưa thay bằng âm thu chuyên nghiệp.</div>
+</main><script src="audio-review-v125.js"></script></body></html>

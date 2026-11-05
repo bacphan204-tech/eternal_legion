@@ -1,0 +1,23 @@
+ETERNAL LEGION V13.7 — HƯỚNG DẪN CÀI ĐẶT
+========================================
+
+LỰA CHỌN A: CÀI BẢN VÁ (NẾU ĐANG DÙNG V13.6)
+1. Sao lưu thư mục Eternal Legion V13.6 hiện tại.
+2. Mở Eternal_Legion_V13_7_UX_Gold_PATCH.zip.
+3. Giải nén CÁC TỆP BÊN TRONG trực tiếp vào đúng thư mục V13.6 (nơi có index.html, app.js), chọn THAY THẾ TỆP TRÙNG TÊN.
+4. Đảm bảo hai tệp mới ui-v137.css và ui-v137.js nằm cùng cấp với index.html.
+5. Mở terminal tại thư mục dự án, chạy npm run dev, truy cập http://localhost:5173, rồi Ctrl+F5 để tải bản mới.
+
+LỰA CHỌN B: BẢN ĐẦY ĐỦ
+1. Giải nén Eternal_Legion_V13_7_UX_Gold_FULL_VSCode.zip.
+2. Mở thư mục Eternal_Legion_V13_7_UX_Gold trong VS Code.
+3. Chạy npm run dev hoặc npm run build để tạo thư mục dist có thể đưa lên Vercel.
+
+LƯU Ý
+- Dữ liệu đang chơi được lưu trong trình duyệt bằng localStorage; thay tệp không tự xóa đội hình, vàng hay kỷ lục.
+- Vàng 30 áp dụng cho lượt chơi mới. Trong CÀI ĐẶT chọn CHƠI LẠI TỪ ẢI 1, xác nhận trong game để bắt đầu lại chế độ đang chọn.
+- Lựa chọn XÓA HỒ SƠ xóa hồ sơ và xếp hạng lưu cục bộ; đây là thao tác không hoàn tác được, hãy đọc kỹ hộp xác nhận.
+- PvP chỉ hiển thị trạng thái SẮP CÓ; chưa kết nối Supabase, tài khoản hay PvP thực chiến ở bản này.
+- Không xóa các nút NEXT WAVE/AUTO WIN; chế độ test vẫn đánh dấu kết quả test trên bảng xếp hạng.
+
+TỆP VÁ: index.html, app.js, endless-v13.js, ui-v137.css, ui-v137.js, build.mjs, build-standalone.mjs, package.json, server.mjs, README.md, tài liệu và bộ test tương ứng.

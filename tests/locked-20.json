@@ -1,0 +1,82 @@
+{
+  "shieldwarden": {
+    "file": "guardian.png",
+    "sha256": "ce4527305909a0d13c584c04e463bccbcb64e1d3895e4c6091e0a023e4cf39c1"
+  },
+  "swordsman": {
+    "file": "swordsman.png",
+    "sha256": "9955c13703b5ab890f06a0d2196a3752d42c5ec10c5b3f5e0668ac28db391f09"
+  },
+  "longbow-ranger": {
+    "file": "archer.png",
+    "sha256": "2fe31f4e8b1ed0f607045da8d50e3e03f5ce29db51e74cc0b60907e516ac0c33"
+  },
+  "ember-adept": {
+    "file": "mage.png",
+    "sha256": "9d7d89bd10a79ebc76b7d197a137a9760908555e97bd9fba681626259f4af565"
+  },
+  "dawn-cleric": {
+    "file": "healer.png",
+    "sha256": "316b5967036abd4a70708b7b6cfa98d251f07ec8fc38cde9ffe976bd9119f4f2"
+  },
+  "pathfinder": {
+    "file": "pathfinder.png",
+    "sha256": "4344b0bd2e4924dd971f84de1d6b0e3c44ff00906dfadcad8f0e7a2e3d73e58f"
+  },
+  "void-arcanist": {
+    "file": "void-arcanist.png",
+    "sha256": "05b4085ef835627a9d2656e975ca8b02887b9dd1c64cb307a389db14664fe06e"
+  },
+  "beastkeeper": {
+    "file": "beastkeeper.png",
+    "sha256": "e13aa9269eef5755b48f9b1dd165143ab9e43e28f2101198a140d37493688f20"
+  },
+  "berserker": {
+    "file": "berserker.png",
+    "sha256": "83d9a7e4143147899e6eefc3071e662b2d579fc03d6e7ed1b6edf6ff6d937f14"
+  },
+  "flame-templar": {
+    "file": "flame-templar.png",
+    "sha256": "afef69a18854abb8c4a6c70e0e1e1b2b60886aebb016e98544bf2b64d56a68d9"
+  },
+  "pikeman": {
+    "file": "pikeman.webp",
+    "sha256": "7e742f52212d4d8800cb6a0eedbd219e3c48a67c3fa081d339f3f287ac0c6e16"
+  },
+  "shadowblade": {
+    "file": "shadowblade.webp",
+    "sha256": "14ccf4d1be6c20e0e775217520a26aa8db2497225a4945c4e44f3c1bb7ce9f1b"
+  },
+  "sun-lancer": {
+    "file": "v96_knight_lightning.png",
+    "sha256": "14f92de1dc194a61ddeae93d68b5ec47e0ecaa54e15d8c9c60cdda8c8d7cdc21"
+  },
+  "bombardier": {
+    "file": "v96_mechanical_artillery.png",
+    "sha256": "e28b9cf85943d25e368f25f679a5df404569040a26c17788f61b07d113ec650b"
+  },
+  "moon-duelist": {
+    "file": "v96_shadow_twins.png",
+    "sha256": "d0a615d1e420033a47416983914f96370d65b1152be97a5f62bb785770e5d4b2"
+  },
+  "bonecaller": {
+    "file": "v96_blood_priestess.png",
+    "sha256": "d51b97760c497456c0e9036e4084aa64d25e4267b1bd754225dc175f8a22a93e"
+  },
+  "crossbow-sentinel": {
+    "file": "v97_crossbow-sentinel.png",
+    "sha256": "aeda4f6379e621adce3a9682b0d3232cb53b6b71539a1edf2667e7783748577a"
+  },
+  "frost-weaver": {
+    "file": "v97_frost-weaver.png",
+    "sha256": "5617aec8931358c6e17c77a1747ebcf091b6765dfa6ef9e5f4110a2bc3113e10"
+  },
+  "grove-warden": {
+    "file": "v97_grove-warden.png",
+    "sha256": "38414254be123c9ff64d20181600707bb00bf35f84657c25626425c0a8665657"
+  },
+  "chrono-sage": {
+    "file": "v97_chrono-sage.png",
+    "sha256": "e31a3e7d25258506cc52023b5dce20c6bd07e336790a0313c399750d3f702478"
+  }
+}

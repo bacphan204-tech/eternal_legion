@@ -1,0 +1,35 @@
+ETERNAL LEGION V13.1 - ENDLESS DA CHOT, SHOP 5 CAP, MO 2-8 SLOT
+
+BAN VA NHE (de tiep tuc tren thu muc V13.0 hoac V12.8.4 da co):
+1. Sao luu truoc thu muc game dang choi.
+2. Giai nen Eternal_Legion_V13_1_Shop_Slots_PATCH.zip.
+3. Copy TAT CA file trong ban va vao thu muc goc game (co app.js,
+   index.html, package.json, assets/). Chap nhan ghi de.
+4. KHONG xoa assets/ hoac audio-preview-v126/.
+5. Trong VS Code: npm run dev. Mo http://localhost:5173
+
+BAN DAY DU:
+1. Giai nen Eternal_Legion_V13_1_Shop_Slots_FULL_VSCode.zip.
+2. Mo thu muc Eternal_Legion_V13_1_Shop_Upgrade trong VS Code.
+3. Chay npm run dev. Khong can npm install.
+
+NEU PORT 5173 BI CHIEM:
+PowerShell: $env:PORT=5174
+Sau do:    npm run dev
+Mo:        http://localhost:5174
+
+CHINH SUA:
+- Shop LV1-5, nang cap ton 1.000 / 10.000 / 50.000 / 100.000 vang.
+- Sau nang Shop, 15 o hang duoc lam moi mien phi.
+- Shop cap 3 co co hoi tuong 3 sao va do cap 3, LV5 co den 5 sao/cap 5.
+- Dau moi man Endless chi 2 tuong / 2 slot ra tran.
+- Nut + O trong DOANH TRAI mua o thu 3-8, gia 120 / 300 / 750 /
+  1.800 / 4.000 / 9.000 vang; mua tuong khac van duoc de trong kho.
+- AI bat dau 2, them quan theo cac ai 4, 8, 13, 21, 35, 55.
+- Endless giu 10 lan thua, 10% cau CHI KHI THANG, vang khi thua va
+  choi lai y nguyen ai do.
+- NEXT WAVE va AUTO WIN van co de test; ky luc TEST co nhan.
+
+HO SO CU V13: khong xoa ho so, giu so tuong da ra san. Muon thu
+chinh xac tu 2 tuong, vao Cai dat > Choi lai Endless tu ai 1.
+MO TEST_V131_SHOP_SLOTS.md DE XEM CHI TIET TY LE SHOP VA GIA SLOT.

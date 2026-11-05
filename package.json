@@ -1,0 +1,13 @@
+{
+  "name": "eternal-legion-v13-8-pvp-supabase",
+  "version": "13.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "build:standalone": "node build-standalone.mjs",
+    "test": "node --test tests/*.test.cjs"
+  }
+}
