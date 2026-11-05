@@ -100,7 +100,7 @@ test('V13.9: PvP fights live, only reports when main heroes die, and preserves E
  const state={id:'room-123',status:'playing',wave:1,owner_id:'player-a',opponent_id:'player-b',owner_hearts:10,opponent_hearts:10};
  const reports=[];w.EL_PVP_ONLINE_V138={getUserId:()=> 'player-a',report:(a,b)=>reports.push([a,b])};
  bridge.enter(state,'player-a');
- assert.equal(w.__v138.game().mode,'pvp');assert.equal(w.__v138.game().gold,30);
+ assert.equal(w.__v138.game().mode,'pvp');assert.equal(w.__v138.game().gold,100);
  const my=bridge.snapshot();assert.equal(my.team.length,2);assert.equal(my.spent,0);
  bridge.waitReady(true,{...state,owner_ready:true});assert.equal(w.__v138.game().phase,'locked');
  const opponentTeam=[{type:'swordsman',stars:0,c:3,r:4,items:{}}];
@@ -114,14 +114,14 @@ test('V13.9: PvP fights live, only reports when main heroes die, and preserves E
  assert.deepEqual(reports,[[2,0]]);
  const result={wave:1,winner_id:'player-a',owner_report:{owner_alive:2,opponent_alive:0},opponent_report:{owner_alive:2,opponent_alive:0}};
  bridge.showServerResult(result,{...battle,status:'result',opponent_hearts:9,last_result:result},'player-a');
- assert.equal(w.__v138.game().phase,'result');assert.equal(w.__v138.game().gold,30);
+ assert.equal(w.__v138.game().phase,'result');assert.equal(w.__v138.game().gold,100);
  bridge.advance({...state,status:'playing',wave:2,opponent_hearts:9});
- assert.equal(w.__v138.game().round,2);assert.equal(w.__v138.game().gold,30+w.EL_ENDLESS.rewardGold(1,true));
+ assert.equal(w.__v138.game().round,2);assert.equal(w.__v138.game().gold,100+w.EL_ENDLESS.rewardGold(1,true));
  bridge.exit();assert.equal(w.__v138.game().mode,'endless');assert.equal(w.__v138.game().gold,starterGold);
  assert.deepEqual(Array.from(w.__v138.game().units,u=>u.type),Array.from(starterTypes));
 });
 
-test('PvP: two devices receive the same opening heroes, positions and 30 gold',()=>{
+test('PvP: two devices receive the same opening heroes, positions and 100 gold',()=>{
  const host=boot(),guest=boot();
  const state={id:'room-fair',code:'PVP4FAIR',status:'playing',wave:1,owner_id:'owner',opponent_id:'guest'};
  host.w.EL_PVP_ONLINE_V138={getUserId:()=> 'owner'};
@@ -129,8 +129,8 @@ test('PvP: two devices receive the same opening heroes, positions and 30 gold',(
  host.w.EL_PVP_BRIDGE_V138.enter(state,'owner');guest.w.EL_PVP_BRIDGE_V138.enter(state,'guest');
  const roster=source=>source.w.__v138.game().units.map(({type,stars,c,r})=>({type,stars,c,r}));
  assert.deepEqual(roster(host),roster(guest));
- assert.equal(host.w.__v138.game().gold,30);
- assert.equal(guest.w.__v138.game().gold,30);
+ assert.equal(host.w.__v138.game().gold,100);
+ assert.equal(guest.w.__v138.game().gold,100);
 });
 
 test('PvP: only the losing-streak player receives the additional synchronized gold',()=>{
@@ -141,8 +141,8 @@ test('PvP: only the losing-streak player receives the additional synchronized go
  const base=host.w.EL_ENDLESS.rewardGold(1,true),bonus=Math.round(base*.15);
  const next={...state,wave:2,owner_loss_streak:3,opponent_loss_streak:0,owner_bonus_gold:bonus,opponent_bonus_gold:0};
  host.w.EL_PVP_BRIDGE_V138.advance(next);guest.w.EL_PVP_BRIDGE_V138.advance(next);
- assert.equal(host.w.__v138.game().gold,30+base+bonus);
- assert.equal(guest.w.__v138.game().gold,30+base);
+ assert.equal(host.w.__v138.game().gold,100+base+bonus);
+ assert.equal(guest.w.__v138.game().gold,100+base);
 });
 
 test('PvP final SQL grants 15% streak bonus after three losses and deletes forfeited rooms',()=>{

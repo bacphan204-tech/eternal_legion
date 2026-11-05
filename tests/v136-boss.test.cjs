@@ -54,10 +54,26 @@ test('V13.6: chapter checkpoint and permanent boss medal progression',()=>{
   assert.equal(progress.checkpointWave,B.checkpointStart(wave+1));
  }
  const lost=B.resolveWave(progress,38,false);
- assert.equal(lost.nextWave,31);assert.equal(lost.gold,0);
+ assert.equal(lost.nextWave,38);assert.equal(lost.gold,loadRules().EL_ENDLESS.rewardGold(38,false));
  assert.equal(lost.progress.bossesDefeated,3);assert.equal(lost.progress.losses,1);
+ assert.equal(lost.progress.chapterLosses,1);assert.equal(lost.restarted,false);
  assert.equal(lost.progress.highestReached,38);
  assert.equal(B.restoreProgress(lost.progress).ended,false);
+});
+
+test('Economy V14.1: Boss chapters retry regular waves and reset on the sixth defeat or a boss loss',()=>{
+ const w=loadRules(),B=w.EL_BOSS,E=w.EL_ENDLESS;let p=B.createProgress(81);
+ for(let i=1;i<=5;i++){
+  const loss=B.resolveWave(p,24,false);p=loss.progress;
+  assert.equal(loss.nextWave,24);assert.equal(loss.restarted,false);
+  assert.equal(loss.gold,E.rewardGold(24,false));assert.equal(p.chapterLosses,i);
+ }
+ const sixth=B.resolveWave(p,24,false);p=sixth.progress;
+ assert.equal(sixth.nextWave,21);assert.equal(sixth.restarted,true);assert.equal(sixth.gold,0);assert.equal(p.chapterLosses,0);
+ const bossLoss=B.resolveWave(p,30,false);
+ assert.equal(bossLoss.nextWave,21);assert.equal(bossLoss.restarted,true);assert.equal(bossLoss.gold,0);
+ const bossWin=B.resolveWave(p,30,true);
+ assert.equal(bossWin.nextWave,31);assert.equal(bossWin.progress.chapterLosses,0);
 });
 
 function boot(store=new Map()){
@@ -74,7 +90,7 @@ function boot(store=new Map()){
 
 test('V13.6: Boss run has its own economy; medals and teams survive switching to PvE/Endless',()=>{
  const api=boot(),g=api.game();api.setName('Hoang');g.gold=444;g.round=5;
- api.changeMode('boss');assert.equal(g.mode,'boss');assert.equal(g.gold,30);assert.equal(g.round,1);
+ api.changeMode('boss');assert.equal(g.mode,'boss');assert.equal(g.gold,100);assert.equal(g.round,1);
  assert.equal(g.units.length,2);assert.equal(g.deploySlots,2);
  assert.equal(g.bossCheckpoint.round,1);
  for(let i=1;i<=10;i++){api.finish('blue');if(i<10)api.startBattle();}
@@ -87,7 +103,7 @@ test('V13.6: Boss run has its own economy; medals and teams survive switching to
  api.changeMode('boss');assert.equal(g.round,11);assert.equal(g.gold,bossGold);
 });
 
-test('V13.6: loss on wave 28 rewinds to checkpoint 21 including roster, gold, shop and inventory',()=>{
+test('V14.1: ordinary Boss loss keeps wave 28; boss loss at 30 restores checkpoint 21',()=>{
  const api=boot(),g=api.game();api.setName('Hoang');api.changeMode('boss');
  for(let wave=1;wave<=27;wave++){
   api.finish('blue');api.startBattle();
@@ -97,6 +113,9 @@ test('V13.6: loss on wave 28 rewinds to checkpoint 21 including roster, gold, sh
  const checkpoint=JSON.parse(JSON.stringify(g.bossCheckpoint));
  g.gold=90001;g.goldSpent=50000;g.units[0].stars=5;g.bag=[];
  api.finish('red');
+ assert.equal(g.round,28);assert.ok(g.gold>90001);assert.equal(g.units[0].stars,5);
+ assert.equal(g.bag.length,0);assert.equal(g.boss.chapterLosses,1);
+ api.startBattle();g.round=30;api.finish('red');
  assert.equal(g.round,21);assert.equal(g.gold,2711);assert.equal(g.goldSpent,1300);
  assert.equal(g.units[0].stars,3);assert.equal(JSON.stringify(g.bag),JSON.stringify(checkpoint.bag));
  assert.equal(JSON.stringify(api.shopOffers()),JSON.stringify(checkpoint.shopOffers));

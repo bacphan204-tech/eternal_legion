@@ -17,9 +17,9 @@
  function baseDifficulty(wave){const n=roundNumber(wave)-1;return .69+.027*n+.00039*n*n;}
  function difficulty(wave){return baseDifficulty(wave)*1.25;}
  function victoryGold(wave){const n=roundNumber(wave);return Math.round(40+8*n+3*Math.pow(n,1.17));}
- // V13.7: global economy -30%. All three modes settle rewards via this
- // shared function; AI difficulty, Shop prices and training remain untouched.
- function rewardGold(wave,won){const award=Math.max(1,Math.round(victoryGold(wave)*.70));return won?award:Math.max(1,Math.round(award*.56));}
+ // Economy update: +25% for waves 1–10, +20% from wave 11 onward.
+ // Defeat pays half the current wave's victory reward; combat is unchanged.
+ function rewardGold(wave,won){const n=roundNumber(wave),previous=Math.max(1,Math.round(victoryGold(n)*.70));const award=Math.max(1,Math.round(previous*(n<=10?1.25:1.20)));return won?award:Math.max(1,Math.round(award*.50));}
  // Two enemies at the beginning, new enemy slots gradually appear up to eight.
  // Slots are an AI wave-progression rule, not a gold purchase for the AI.
  function enemyCount(wave){const n=roundNumber(wave);return n>=55?8:n>=35?7:n>=21?6:n>=13?5:n>=8?4:n>=4?3:2;}

@@ -48,19 +48,20 @@ test('V13.1: seeded draws match 15–20% level 3 rare probability and level 5 po
  assert.ok(tiers[2]/total>.73&&tiers[2]/total<.77);
 });
 
-test('V13.1: pricing matches equivalent number of copies and recipe forging costs',()=>{
+test('Economy V14.1: each star and equipment tier doubles its components plus 10%',()=>{
  const db={window:{}};vm.runInNewContext(read('core-v9.js'),db);const core=db.window.ELE_CORE;
  const price=SHOP.itemPriceMap(core.items,core.itemRecipes),byId=Object.fromEntries(core.items.map(it=>[it.id,it]));
  assert.equal(SHOP.unitPrice(9,0),9);
- assert.equal(SHOP.unitPrice(9,3),72);
- assert.equal(SHOP.unitPrice(9,5),288);
- assert.equal(price['w2-01'],28);
- for(const tier of [3,4,5]){
+ assert.equal(SHOP.unitPrice(9,1),20);
+ assert.equal(SHOP.unitPrice(9,2),44);
+ assert.equal(SHOP.unitPrice(9,3),97);
+ assert.equal(SHOP.unitPrice(9,5),469);
+ for(const tier of [2,3,4,5]){
   const target=core.items.find(x=>x.craftTier===tier);
   const recipe=core.itemRecipes.find(x=>x.outputId===target.id);
   assert.ok(recipe,'high-tier item has recipe');
-  assert.equal(price[target.id],price[recipe.inputs[0]]+price[recipe.inputs[1]]+recipe.goldCost);
-  assert.ok(price[target.id]>28);
+  assert.equal(price[target.id],Math.round((price[recipe.inputs[0]]+price[recipe.inputs[1]])*1.10));
+  assert.ok(price[target.id]>0);
  }
  assert.equal(byId['bronze-sword'].craftTier,1);
 });

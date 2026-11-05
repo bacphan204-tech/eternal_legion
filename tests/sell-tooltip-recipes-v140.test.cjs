@@ -33,12 +33,12 @@ test('selling a starred soldier returns equipped items to storage and gold once'
  const x=world(),equipped={id:'blade',name:'Kiếm',price:5,serial:55};
  x.game.units=[{uid:1,type:'knight',team:'blue',stars:2,items:{weapon:equipped,armor:null,charm:null}}];
  x.call('sellUnit(1)');
- assert.equal(x.game.gold,47); // 9 x 4 x 75% = 27
+ assert.equal(x.game.gold,53); // 9 → 20 → 44; 75% of 44 = 33
  assert.equal(x.game.units.length,0);
  assert.equal(x.game.bag[0],equipped);
  assert.equal(x.game.selected,null);
  x.call('sellUnit(1)');
- assert.equal(x.game.gold,47,'cannot sell the same soldier again');
+ assert.equal(x.game.gold,53,'cannot sell the same soldier again');
 });
 
 test('drag-sold inventory and equipped items are removed from exactly one location',()=>{
@@ -75,7 +75,7 @@ test('drag-to-Shop, guided hover tips and PvP net-spending are wired without mod
  assert.match(source,/shopDropAt\(ev\.clientX,ev\.clientY\).*sellUnit\(d\.uid\)/s);
  assert.match(source,/shopDropAt\(ev\.clientX,ev\.clientY\).*sellItem\(d\.serial/d);
  assert.match(source,/data-game-hint="Nhấp để chọn rồi nhấp đồ trong Kho/);
- assert.match(source,/spent:Math\.max\(0,Math\.round\(30\+game\.coinsEarned-game\.gold\)\)/);
+ assert.match(source,/spent:Math\.max\(0,Math\.round\(100\+game\.coinsEarned-game\.gold\)\)/);
  assert.match(styles,/\.shop-panel\.sell-target-hover/);
  assert.match(styles,/\.shop-recipe-preview/);
  assert.match(styles,/\.game-context-tip\.visible/);

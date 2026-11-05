@@ -75,6 +75,13 @@
 /* Small contextual help appears only while hovering/focusing a relevant control. */
 .game-context-tip{position:fixed;z-index:1500;display:none;max-width:290px;padding:7px 10px;border:1px solid #d7b47b;border-radius:7px;background:#211b31f2;color:#ffe8c2;box-shadow:0 8px 24px #05020bbf;font:600 11px/1.45 system-ui,"Segoe UI",Arial,sans-serif;pointer-events:none;text-align:left;overflow-wrap:break-word}
 .game-context-tip.visible{display:block}
+.game-recipe-popup{display:grid;gap:5px;margin-top:7px;padding-top:6px;border-top:1px solid #80684c}
+.game-recipe-popup>strong{font:800 11px/1.3 system-ui,"Segoe UI",Arial,sans-serif;color:#ffe0a4}
+.game-recipe-popup>small{font:600 10px/1.4 system-ui,"Segoe UI",Arial,sans-serif;color:#d8c7ad}
+.game-recipe-popup-row{display:flex;align-items:center;gap:4px;min-width:0}
+.game-recipe-popup-row img{width:27px;height:27px;flex:0 0 27px;object-fit:contain;border:1px solid #655673;border-radius:4px;background:#161122}
+.game-recipe-popup-row b{font:900 10px Arial,sans-serif;color:#f8cf85}
+.game-recipe-popup-row span{min-width:0;font:650 9px/1.35 system-ui,"Segoe UI",Arial,sans-serif;color:#e8d9bf;overflow-wrap:anywhere}
 .item-tile.sell-draggable,.hero-equip-slot.sell-draggable{touch-action:none;cursor:grab}
 .item-tile.sell-draggable:active,.hero-equip-slot.sell-draggable:active{cursor:grabbing}
 .shop-panel{position:relative}

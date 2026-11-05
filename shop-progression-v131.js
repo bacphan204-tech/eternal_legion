@@ -53,7 +53,7 @@
   const item=pick(options.length?options:allItems,rng);
   return item?{id:item.id,tier:item.craftTier}:null;
  }
- function unitPrice(base,stars){return Math.round(Math.max(1,Number(base)||1)*Math.pow(2,Math.min(5,nonnegative(stars))));}
+ function unitPrice(base,stars){let value=Math.max(1,Math.round(Number(base)||1));for(let star=0;star<Math.min(5,nonnegative(stars));star++)value=Math.round(value*2.2);return value;}
  function itemPriceMap(items,recipes){
   const byId=new Map((items||[]).map(i=>[i.id,i])),byOutput=new Map((recipes||[]).map(r=>[r.outputId,r]));
   const cache=new Map();
@@ -62,10 +62,11 @@
    const it=byId.get(id);if(!it||seen.has(id))return 0;
    const tier=Math.min(5,Math.max(1,nonnegative(it.craftTier)));
    if(tier===1){const value=Math.max(1,Math.round(Number(it.buyPrice)||4));cache.set(id,value);return value;}
-   if(tier===2){const value=Math.max(1,Math.round(Number(it.buyPrice)||28));cache.set(id,value);return value;}
    const recipe=byOutput.get(id),next=new Set(seen);next.add(id);
    const parts=recipe?.inputs||[];
-   const value=parts.length===2?price(parts[0],next)+price(parts[1],next)+Math.max(0,Number(recipe.goldCost)||0):Math.round(28*Math.pow(2.8,tier-2));
+   // Crafted items: two same-tier ingredients + 10%, rounded at every tier.
+   // The forging fee is separate from the market price.
+   const value=parts.length===2?Math.round((price(parts[0],next)+price(parts[1],next))*1.10):Math.round(28*Math.pow(2.2,tier-2));
    cache.set(id,Math.round(Math.max(1,value)));return cache.get(id);
   }
   for(const item of items||[])price(item.id);

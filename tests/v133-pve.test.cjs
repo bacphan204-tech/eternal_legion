@@ -137,7 +137,7 @@ test('V13.3 PvE integration: mode switch keeps Endless economy, lineup and wave 
  const endlessUnits=g.units.map(u=>u.uid);
  const endlessShop=JSON.stringify(api.shopOffers());
  setMode(api,'pve');
- assert.equal(g.mode,'pve');assert.equal(g.round,1);assert.equal(g.gold,30);
+ assert.equal(g.mode,'pve');assert.equal(g.round,1);assert.equal(g.gold,100);
  assert.equal(g.units.length,2);assert.equal(g.deploySlots,2);assert.equal(g.shopLevel,1);
  assert.equal(api.foes().length,2);
  assert.match(api.elements.get('endlessHud').textContent,/CÚP 0\/20/);

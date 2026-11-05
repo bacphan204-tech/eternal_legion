@@ -52,10 +52,10 @@ test('V13.8: guided picker shows four explained modes and enables PvP selection'
  assert.match(UI.modeInstructions('pvp'),/15% vàng/);
 });
 
-test('V13.7: new games and every mode retry start with exactly 30 gold; difficulty settings are unchanged',()=>{
+test('Economy V14.1: new games and every mode retry start with 100 gold; difficulty settings are unchanged',()=>{
  const app=read('app.js'),endless=read('endless-v13.js'),pve=read('pve-v133.js'),boss=read('boss-v136.js');
- assert.match(app,/let game=\{mode:'endless',gold:30,round:1/);
- assert.match(app,/return \{gold:30,round:1/);
+ assert.match(app,/let game=\{mode:'endless',gold:100,round:1/);
+ assert.match(app,/return \{gold:100,round:1/);
  assert.match(app,/Object\.assign\(game,freshModeRun\(game\.mode/);
  assert.doesNotMatch(app,/\bconfirm\s*\(/);
  assert.match(app,/UI\.confirmation\(/);
@@ -65,13 +65,13 @@ test('V13.7: new games and every mode retry start with exactly 30 gold; difficul
  assert.match(boss,/const difficulty=n=>PVE\.difficulty\(n\)\*1\.10/);
 });
 
-test('V13.7: gold payout is 70% of original and shared by Endless, PvE and Boss',()=>{
+test('Economy V14.1: victory pays +25% in first 10 waves and +20% thereafter; defeat pays half',()=>{
  const w={};w.window=w;
  for(const file of ['core-v9.js','endless-v13.js','pve-v133.js','boss-v136.js'])vm.runInNewContext(read(file),w);
  for(const wave of [1,2,5,10,20,50,78,100,1000]){
-  const win=Math.round(w.EL_ENDLESS.victoryGold(wave)*.7);
+  const win=Math.round(Math.round(w.EL_ENDLESS.victoryGold(wave)*.7)*(wave<=10?1.25:1.20));
   assert.equal(w.EL_ENDLESS.rewardGold(wave,true),win);
-  assert.equal(w.EL_ENDLESS.rewardGold(wave,false),Math.max(1,Math.round(win*.56)));
+  assert.equal(w.EL_ENDLESS.rewardGold(wave,false),Math.max(1,Math.round(win*.50)));
   assert.equal(w.EL_PVE.wavePlan(wave,1,w.ELE_CORE.units.map(u=>u.id),w.ELE_CORE.items).goldWin,win);
   assert.equal(w.EL_BOSS.resolveWave(w.EL_BOSS.createProgress(19),wave,true).gold,win);
  }

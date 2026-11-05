@@ -11,8 +11,8 @@
  const bossNumber=n=>Math.ceil(nWave(n)/10);
  const checkpointStart=n=>Math.floor((nWave(n)-1)/10)*10+1;
  const difficulty=n=>PVE.difficulty(n)*1.10;
- function createProgress(seed){return {seed:(Number(seed)>>>0)||20261104,wins:0,losses:0,bossesDefeated:0,highestReached:1,checkpointWave:1,pendingNext:0,ended:false,testUsed:false,history:[]};}
- function restoreProgress(raw){const p=createProgress(raw?.seed);p.wins=nZero(raw?.wins);p.losses=nZero(raw?.losses);p.bossesDefeated=nZero(raw?.bossesDefeated);p.highestReached=nWave(raw?.highestReached);p.checkpointWave=checkpointStart(raw?.checkpointWave);p.pendingNext=nZero(raw?.pendingNext);p.testUsed=Boolean(raw?.testUsed);p.history=Array.isArray(raw?.history)?raw.history.filter(x=>Number.isInteger(x.wave)&&x.wave>0).slice(-20):[];return p;}
+ function createProgress(seed){return {seed:(Number(seed)>>>0)||20261104,wins:0,losses:0,chapterLosses:0,bossesDefeated:0,highestReached:1,checkpointWave:1,pendingNext:0,ended:false,testUsed:false,history:[]};}
+ function restoreProgress(raw){const p=createProgress(raw?.seed);p.wins=nZero(raw?.wins);p.losses=nZero(raw?.losses);p.chapterLosses=nZero(raw?.chapterLosses);p.bossesDefeated=nZero(raw?.bossesDefeated);p.highestReached=nWave(raw?.highestReached);p.checkpointWave=checkpointStart(raw?.checkpointWave);p.pendingNext=nZero(raw?.pendingNext);p.testUsed=Boolean(raw?.testUsed);p.history=Array.isArray(raw?.history)?raw.history.filter(x=>Number.isInteger(x.wave)&&x.wave>0).slice(-20):[];return p;}
  function bossType(number,seed,unitIds){
   const pool=[...new Set((unitIds||[]).filter(Boolean))];if(!pool.length)return null;
   const waveIndex=nWave(number)-1,cycle=Math.floor(waveIndex/pool.length),index=waveIndex%pool.length;
@@ -48,10 +48,15 @@
  }
  function resolveWave(progress,wave,won){const p=restoreProgress(progress),n=nWave(wave),boss=bossWave(n);
   p.highestReached=Math.max(p.highestReached,n);
-  if(won){p.wins++;if(boss){p.bossesDefeated++;p.checkpointWave=n+1;}p.pendingNext=n+1;}
-  else{p.losses++;p.pendingNext=0;p.checkpointWave=checkpointStart(n);}
+  if(won){p.wins++;if(boss){p.bossesDefeated++;p.checkpointWave=n+1;p.chapterLosses=0;}p.pendingNext=n+1;}
+  else{p.losses++;p.chapterLosses++;p.pendingNext=0;}
+  // Normal rounds are retried in place with 50% reward. The boss battle
+  // or a sixth defeat in one ten-wave chapter restores the saved checkpoint.
+  const restarted=!won&&(boss||p.chapterLosses>5);
+  const lossesInChapter=p.chapterLosses;
+  if(restarted){p.checkpointWave=checkpointStart(n);p.chapterLosses=0;}
   p.history.push({wave:n,result:won?'win':'loss',boss:boss&&Boolean(won)});p.history=p.history.slice(-20);
-  return {progress:p,advanced:Boolean(won),bossDefeated:boss&&Boolean(won),restarted:!won,nextWave:won?n+1:checkpointStart(n),gold:won?ENDLESS.rewardGold(n,true):0,ended:false};
+  return {progress:p,advanced:Boolean(won),bossDefeated:boss&&Boolean(won),restarted,lossesInChapter,nextWave:won?n+1:restarted?checkpointStart(n):n,gold:won?ENDLESS.rewardGold(n,true):restarted?0:ENDLESS.rewardGold(n,false),ended:false};
  }
  function score(progress){const p=restoreProgress(progress);return {bosses:p.bossesDefeated,highestReached:p.highestReached,wins:p.wins,losses:p.losses,testUsed:p.testUsed};}
  const api=Object.freeze({createProgress,restoreProgress,bossWave,bossNumber,checkpointStart,bossType,difficulty,wavePlan,resolveWave,score,threat});

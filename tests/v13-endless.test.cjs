@@ -41,13 +41,13 @@ test('V13 Endless: thua nhận vàng, giữ đúng ải, đủ 10 trận thua th
 });
 
 test('V13 Endless: 5–10 đợt tăng vàng, chỉ thắng rơi cầu, thưởng thua nhỏ hơn thắng',()=>{
- const E=engine(),luck={};vm.runInNewContext(read('lucky-orbs.js'),luck);let p=E.createProgress(456),gold=30;
+ const E=engine(),luck={};vm.runInNewContext(read('lucky-orbs.js'),luck);let p=E.createProgress(456),gold=100;
  for(let wave=1;wave<=10;wave++){
   const win=E.resolveWave(p,wave,true);p=win.progress;gold+=win.gold;
   assert.ok(win.gold>E.rewardGold(wave,false));
   assert.equal(win.nextWave,wave+1);
  }
- assert.ok(gold>750 && gold<820,`sau 10 đợt có ${gold} vàng để mua lính/trang bị`);
+ assert.ok(gold>1000 && gold<1100,`sau 10 đợt có ${gold} vàng để mua lính/trang bị`);
  assert.equal(p.cleared,10);assert.equal(p.losses,0);
  const wonDrops=Array.from({length:10000},(_,i)=>luck.EL_LUCK.rollVictoryDrop(()=>((i*511+77)%10000)/10000)).filter(Boolean);
  assert.ok(wonDrops.length>0);
