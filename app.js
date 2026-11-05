@@ -101,10 +101,10 @@ let pvpReplayWinner=null,pvpAllowStart=false,pvpLastAwardedWave=1,pvpLastAwarded
 // V12.4: local profile only. A central database will be necessary for global
 // username uniqueness, leaderboards and cross-device recovery.
 const PROFILE_KEY='eternal_legion_profile_v124';
-let playerName='',battlePaused=false;
+let playerName='',battlePaused=false,profileDeleting=false;
 function storageGet(){try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||'null')}catch(_){return null}}
-function saveProfile(){if(!playerName||game.mode==='pvp')return;try{localStorage.setItem(PROFILE_KEY,JSON.stringify({version:13.8,name:playerName,game:{mode:game.mode,gold:game.gold,round:game.round,overflow:game.overflow,endless:game.endless,pve:game.pve,boss:game.boss,bossCheckpoint:game.bossCheckpoint,bossMedals:game.bossMedals,bossBest:game.bossBest,modeRuns:game.modeRuns,pveMedals:game.pveMedals,selected:game.selected,shopRerolls:game.shopRerolls,shopLevel:game.shopLevel,goldSpent:game.goldSpent,deploySlots:game.deploySlots,units:game.units,bag:game.bag,coinsEarned:game.coinsEarned}}))}catch(_){}}
-function savePvpRun(){if(game.mode!=='pvp'||!pvpRoomState?.id)return;try{sessionStorage.setItem('el_pvp_game_v138',JSON.stringify({roomId:pvpRoomState.id,userId:window.EL_PVP_ONLINE_V138?.getUserId?.(),run:captureModeRun(),awardedWave:pvpLastAwardedWave,awardedBonus:pvpLastAwardedBonus}))}catch(_){}}
+function saveProfile(){if(profileDeleting||!playerName||game.mode==='pvp')return;try{localStorage.setItem(PROFILE_KEY,JSON.stringify({version:13.8,name:playerName,game:{mode:game.mode,gold:game.gold,round:game.round,overflow:game.overflow,endless:game.endless,pve:game.pve,boss:game.boss,bossCheckpoint:game.bossCheckpoint,bossMedals:game.bossMedals,bossBest:game.bossBest,modeRuns:game.modeRuns,pveMedals:game.pveMedals,selected:game.selected,shopRerolls:game.shopRerolls,shopLevel:game.shopLevel,goldSpent:game.goldSpent,deploySlots:game.deploySlots,units:game.units,bag:game.bag,coinsEarned:game.coinsEarned}}))}catch(_){}}
+function savePvpRun(){if(profileDeleting||game.mode!=='pvp'||!pvpRoomState?.id)return;try{sessionStorage.setItem('el_pvp_game_v138',JSON.stringify({roomId:pvpRoomState.id,userId:window.EL_PVP_ONLINE_V138?.getUserId?.(),run:captureModeRun(),awardedWave:pvpLastAwardedWave,awardedBonus:pvpLastAwardedBonus}))}catch(_){}}
 function restoreProfile(){const saved=storageGet();if(!saved||typeof saved.name!=='string'||!saved.name.trim()||!saved.game)return;
  const s=saved.game;
  try{if(!Array.isArray(s.units)||!Array.isArray(s.bag))return;const units=s.units.filter(u=>u&&TYPE[u.type]&&!SUMMON.BY_ID[u.type]&&Number.isFinite(u.uid)).map(u=>({...u,team:'blue',c:Number.isInteger(u.c)&&u.c>=0&&u.c<16?u.c:null,r:Number.isInteger(u.r)&&u.r>=0&&u.r<16?u.r:null,items:Object.fromEntries(['weapon','armor','charm'].map(slot=>[slot,u.items?.[slot]&&ITEM[u.items[slot].id]?u.items[slot]:null]))}));
@@ -1471,19 +1471,53 @@ const nameInput=$('playerNameInput');
 const introVersion=document.querySelector('.intro-note');if(introVersion)introVersion.textContent='4 CHẾ ĐỘ · TÊN CỐ ĐỊNH · KHỞI ĐẦU 30 VÀNG';
 const introRankNote=document.querySelector('.ranking-disclaimer');if(introRankNote)introRankNote.textContent='ENDLESS / PVE / BOSS LƯU CỤC BỘ · XẾP HẠNG PVP Ở SẢNH ONLINE';
 if(playerName){nameInput.value=playerName;nameInput.readOnly=true;$('enterBtn').textContent='⚔ TIẾP TỤC VỚI '+playerName.toUpperCase();}
-function openIntro(){if(game.mode==='pvp'){window.EL_PVP_ONLINE_V138.leave(openIntro);return;}if(game.phase==='battle')setPause(true);$('intro').classList.remove('hidden');SOUND.setScene('menu')}
+let introSelectedMode=game.mode;
+function renderIntroModes(){document.querySelectorAll('[data-intro-mode]').forEach(button=>{const active=button.dataset.introMode===introSelectedMode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});}
+document.querySelectorAll('[data-intro-mode]').forEach(button=>{button.onclick=()=>{introSelectedMode=button.dataset.introMode;renderIntroModes();};});
+renderIntroModes();
+function openIntro(){if(game.mode==='pvp'){window.EL_PVP_ONLINE_V138.leave(openIntro);return;}if(game.phase==='battle')setPause(true);introSelectedMode=game.mode;renderIntroModes();$('intro').classList.remove('hidden');SOUND.setScene('menu')}
 function setPause(value){if(game.mode==='pvp'){notice('PvP không thể tạm dừng trận đấu.');return}if(game.phase!=='battle'){notice('Chỉ có thể tạm dừng khi đang giao tranh.');return}battlePaused=!!value;$('battlePauseOverlay').classList.toggle('hidden',!battlePaused);SOUND.setScene(battlePaused?'menu':'battle');stageView.last=0}
-const supportProfile=$('resetProgressMini');supportProfile.textContent='? HỖ TRỢ HỒ SƠ';supportProfile.title='Liên hệ nhà sản xuất để được hỗ trợ hồ sơ, không tự đặt lại tên';
-supportProfile.onclick=()=>showModal('HỖ TRỢ HỒ SƠ','Tên chiến binh đã được khóa trên thiết bị và không có chức năng đổi tên hoặc đăng xuất. Nếu mất dữ liệu trình duyệt, mã định danh PvP có thể không khôi phục được. Hãy liên hệ nhà sản xuất qua Zalo 0343049766 hoặc bacphan204@gmail.com. Trường hợp phải tạo hồ sơ mới, toàn bộ tiến trình cũ không được chuyển sang.');
-$('playerNameHelp').onclick=()=>showModal('TÊN CHIẾN BINH CỐ ĐỊNH','Tên nhập một lần dùng chung cho Endless, PvE, Boss và bảng xếp hạng PvP, sau đó bị khóa trên thiết bị. PvP tự nhận diện ở nền, không yêu cầu tài khoản, email hoặc mật khẩu. Nếu cần hỗ trợ hồ sơ, liên hệ Nguyễn Hoàng qua Zalo 0343049766 hoặc bacphan204@gmail.com.');
+const supportProfile=$('resetProgressMini');supportProfile.textContent='? HỖ TRỢ HỒ SƠ';supportProfile.title='Liên hệ hỗ trợ hoặc xóa hồ sơ để chơi lại từ đầu';
+function openProfileSupport(){
+ showModal('HỖ TRỢ HỒ SƠ','Tên chiến binh được khóa theo hồ sơ trên thiết bị. Cần hỗ trợ, liên hệ Nguyễn Hoàng qua Zalo 0343049766 hoặc bacphan204@gmail.com. Bạn cũng có thể xóa toàn bộ hồ sơ và bắt đầu lại với tên mới.');
+ $('modalContents').insertAdjacentHTML('beforeend','<div class="profile-reset-actions"><p>Xóa hồ sơ sẽ mất quân, đồ, vàng, kỷ lục và thành tích PvP cũ. Không thể hoàn tác.</p><button type="button" id="profileDeleteBtn" class="profile-delete-btn">✕ XÓA HỒ SƠ & CHƠI LẠI TỪ ĐẦU</button></div>');
+ $('profileDeleteBtn').onclick=()=>{
+  if(profileDeleting)return;
+  UI.confirmation({title:'XÓA VĨNH VIỄN HỒ SƠ?',message:'Toàn bộ tên, vàng, tướng, đồ, tiến trình, kỷ lục và thành tích PvP của hồ sơ này sẽ bị xóa. Bạn sẽ phải đặt tên mới. KHÔNG THỂ KHÔI PHỤC.',primaryLabel:'XÓA VĨNH VIỄN',danger:true,onConfirm:()=>void deleteAllProfile()});
+ };
+}
+async function deleteAllProfile(){
+ if(profileDeleting)return;
+ if(window.EL_PVP_ONLINE_V138?.getRoom?.()){
+  showModal('CHƯA THỂ XÓA','Bạn đang ở trong phòng PvP. Hãy rời phòng trước khi xóa hồ sơ; rời giữa trận sẽ bị xử thua và phòng đóng cho cả hai bên.');return;
+ }
+ profileDeleting=true;
+ showModal('ĐANG XÓA HỒ SƠ','Đang xóa thành tích PvP trên máy chủ và tiến trình trên thiết bị. Vui lòng chờ.');
+ try{
+  if(typeof window.EL_PVP_ONLINE_V138?.deleteProfile!=='function')throw new Error('Chưa tải được chức năng xóa PvP. Hãy tải lại trang và thử lại.');
+  await window.EL_PVP_ONLINE_V138.deleteProfile();
+  const localKeys=[PROFILE_KEY,ENDLESS_RANK_KEY,PVE_RANK_KEY,BOSS_RANK_KEY,'eternal_legion_audio_v126','eternal_legion_pvp_auth_v138','el_pvp_device_identity_v1381','el_v126_picks'];
+  for(const key of localKeys)localStorage.removeItem(key);
+  for(const key of ['el_pvp_game_v138','el_pvp_last_room_v138'])sessionStorage.removeItem(key);
+  window.location.reload();
+ }catch(e){
+  profileDeleting=false;saveProfile();
+  showModal('CHƯA XÓA ĐƯỢC HỒ SƠ','Dữ liệu cũ vẫn được giữ nguyên. '+safeText(e.message||'Máy chủ không phản hồi. Hãy thử lại sau.'));
+ }
+}
+supportProfile.onclick=openProfileSupport;
+$('playerNameHelp').onclick=()=>showModal('TÊN CHIẾN BINH CỐ ĐỊNH','Tên nhập một lần được khóa theo hồ sơ, dùng cho cả bốn chế độ. Nếu muốn đặt tên mới, mở Hỗ trợ hồ sơ và chọn xóa hồ sơ; toàn bộ tiến trình và kỷ lục cũ sẽ mất. PvP không yêu cầu tài khoản, email hay mật khẩu.');
 $('enterBtn').onclick=()=>{
  if(!playerName){const requested=nameInput.value.trim().replace(/\s+/g,' ');if(requested.length<2||requested.length>20){notice('Tên cần từ 2 đến 20 ký tự.');nameInput.focus();return}playerName=requested;nameInput.value=requested;nameInput.readOnly=true;$('enterBtn').textContent='⚔ TIẾP TỤC VỚI '+requested.toUpperCase();saveProfile();}
+ if(game.phase==='battle'&&introSelectedMode!==game.mode){notice('Hãy kết thúc trận đang đánh trước khi chuyển chế độ.');return;}
+ if(introSelectedMode!=='pvp'&&introSelectedMode!==game.mode&&!switchMode(introSelectedMode))return;
  $('intro').classList.add('hidden');
  if(battlePaused&&game.mode!=='pvp'){battlePaused=false;$('battlePauseOverlay').classList.add('hidden')}
  // The entry click unlocks playback under modern browser autoplay restrictions.
  SOUND.start();SOUND.setScene(game.phase==='battle'?'battle':'menu');updateSoundButton();
- modePicker?.guideOnEntry();
- notice('Chọn chế độ chơi ở góc trên bên trái, sau đó triển khai đội hình.');
+ if(introSelectedMode==='pvp'){void window.EL_PVP_ONLINE_V138.open();return;}
+ if(!window.matchMedia?.('(max-width:760px)')?.matches)modePicker?.guideOnEntry();
+ notice('Đã vào '+(game.mode==='endless'?'Endless':game.mode==='boss'?'Boss':'PvE')+' · Triển khai đội hình để bắt đầu.');
 };
 $('homeBtn').onclick=openIntro;
 $('rerollBtn').onclick=()=>{if(game.phase!=='prepare')return notice('Chỉ làm mới Shop ở giai đoạn chuẩn bị');const cost=LUCK.rerollCost(game.shopRerolls);if(game.gold<cost){notice('Không đủ '+cost+' vàng để làm mới Shop');return}game.gold-=cost;game.shopRerolls++;const levelUp=recordGoldSpending(cost,false);newShopStock();syncUI();playSfx('reroll');notice(levelUp?'SHOP TỰ LÊN CẤP '+game.shopLevel+' NHỜ VÀNG ĐÃ TIÊU!':'Đã nhập 15 món hàng mới (-'+cost+' vàng)')};
@@ -1500,8 +1534,8 @@ $('soundBtn').onclick=()=>{const s=SOUND.settings(),enabled=(s.musicEnabled&&s.m
 function audioMixerMarkup(){const s=SOUND.settings();return `<section class="audio-mixer" aria-label="Hai kênh âm thanh độc lập"><h3>♫ TRỘN ÂM THANH</h3><div class="audio-channel"><div><label for="music-volume-control">NHẠC NỀN</label><small>Hai bản nhạc thay nhau mỗi 5 phút • luôn phát nếu bật</small></div><label class="audio-switch"><input type="checkbox" data-audio-toggle="musicEnabled" ${s.musicEnabled?'checked':''}> BẬT</label><input id="music-volume-control" type="range" min="0" max="100" value="${s.musicVolume}" data-audio-volume="musicVolume"><output data-volume-label="musicVolume">${s.musicVolume}%</output></div><div class="audio-channel"><div><label for="sfx-volume-control">HIỆU ỨNG</label><small>Mua đồ, hợp nhất, chiến đấu và kỹ năng</small></div><label class="audio-switch"><input type="checkbox" data-audio-toggle="sfxEnabled" ${s.sfxEnabled?'checked':''}> BẬT</label><input id="sfx-volume-control" type="range" min="0" max="100" value="${s.sfxVolume}" data-audio-volume="sfxVolume"><output data-volume-label="sfxVolume">${s.sfxVolume}%</output></div><small class="audio-help">Có thể tắt từng kênh hoặc cả hai. Âm lượng được lưu trên thiết bị này.</small></section>`}
 function bindAudioMixer(){const container=$('modalContents');container.querySelectorAll('[data-audio-toggle]').forEach(input=>input.onchange=()=>{SOUND.configure({[input.dataset.audioToggle]:input.checked});updateSoundButton()});container.querySelectorAll('[data-audio-volume]').forEach(input=>input.oninput=()=>{const key=input.dataset.audioVolume;SOUND.configure({[key]:Number(input.value)});container.querySelector(`[data-volume-label="${key}"]`).textContent=input.value+'%';updateSoundButton()})}
 function openSettingsMenu(){if(game.mode==='pvp'){
- $('modalContents').innerHTML=`<h2>⚙ CÀI ĐẶT · PVP ONLINE</h2><p>PvP cố định tốc độ 1×, không thể tạm dừng. Rời trận sẽ bị xử thua và đóng phòng cả hai bên.</p>${audioMixerMarkup()}<div class="settings-actions"><button id="pvpSettingsRoom">♜ MỞ PHÒNG PVP</button><button id="pvpSettingsLeave" class="danger">✕ RỜI PHÒNG (XỬ THUA)</button></div>`;
- $('modal').classList.remove('hidden');bindAudioMixer();$('pvpSettingsRoom').onclick=()=>{$('modal').classList.add('hidden');void window.EL_PVP_ONLINE_V138.open()};$('pvpSettingsLeave').onclick=()=>{$('modal').classList.add('hidden');window.EL_PVP_ONLINE_V138.leave()};return;
+ $('modalContents').innerHTML=`<h2>⚙ CÀI ĐẶT · PVP ONLINE</h2><p>PvP cố định tốc độ 1×, không thể tạm dừng. Rời trận sẽ bị xử thua và đóng phòng cả hai bên.</p>${audioMixerMarkup()}<div class="settings-actions"><button id="pvpSettingsRoom">♜ MỞ PHÒNG PVP</button><button id="pvpSettingsSupport">? HỖ TRỢ HỒ SƠ</button><button id="pvpSettingsLeave" class="danger">✕ RỜI PHÒNG (XỬ THUA)</button></div>`;
+ $('modal').classList.remove('hidden');bindAudioMixer();$('pvpSettingsRoom').onclick=()=>{$('modal').classList.add('hidden');void window.EL_PVP_ONLINE_V138.open()};$('pvpSettingsSupport').onclick=openProfileSupport;$('pvpSettingsLeave').onclick=()=>{$('modal').classList.add('hidden');window.EL_PVP_ONLINE_V138.leave()};return;
  }
  const pauseLabel=battlePaused?'▶ TIẾP TỤC TRẬN':'Ⅱ TẠM DỪNG TRẬN',safeName=safeText(playerName||'Chưa đặt tên'),pveMode=game.mode==='pve',bossMode=game.mode==='boss',label=pveMode?'PVE':bossMode?'BOSS':'ENDLESS',progress=activeProgress();
  $('modalContents').innerHTML=`<h2>⚙ CÀI ĐẶT</h2><p class="settings-context">Hồ sơ: <b>${safeName}</b> · ${label} · Ải ${game.round} · ${bossMode?'Đã hạ '+progress.bossesDefeated+' Boss, tổng '+game.bossMedals+' huy hiệu':'Thua '+progress.losses+'/10'}${pveMode?' · '+progress.trophies+'/20 cúp':''}</p>${audioMixerMarkup()}<div class="settings-actions"><button data-action="home">⌂ VỀ MÀN HÌNH CHÍNH</button><button data-action="pause" ${game.phase!=='battle'?'disabled':''}>${pauseLabel}</button><button data-action="retry" ${game.phase==='battle'?'disabled':''}>↻ CHƠI LẠI ${label} TỪ ẢI 1</button><button data-action="support">? HỖ TRỢ HỒ SƠ</button></div><p class="settings-note">${bossMode?'Boss vô tận: cứ 10 ải có 1 trùm. Thua quay về đầu chặng 10 ải và mất phần tiến triển trong chặng; thắng trùm nhận 1 huy hiệu. Chơi lại từ đầu vẫn giữ kỷ lục và huy hiệu.':pveMode?'PvE nhận 1 cúp mỗi trận thắng; đủ 20 cúp được 1 huy chương và kết thúc, hoặc hết 10 lần thua sẽ kết thúc mà không có huy chương.':'Endless kết thúc khi thua tổng cộng 10 lần.'} Bảng xếp hạng chỉ lưu trên thiết bị này.</p>`;

@@ -52,6 +52,7 @@
   async report(id,selfAlive,enemyAlive){return this.rpc('el_pvp_report',{p_room:id,p_self_alive:selfAlive,p_enemy_alive:enemyAlive});}
   async next(id){return this.rpc('el_pvp_next',{p_room:id});}
   async leave(id){return this.rpc('el_pvp_leave',{p_room:id});}
+  async deleteProfile(){return this.rpc('el_pvp_delete_profile');}
   async leaderboard(){return this.request('/rest/v1/el_pvp_rankings?select=user_id,wins,losses,points,el_profiles(display_name)&order=points.desc,wins.desc&limit=25');}
  }
  root.EL_PVP_NET_V138=Object.freeze({PvpNet});

@@ -156,6 +156,20 @@
    if(typeof onLeft==='function')onLeft();
   })});
  }
+ async function deleteProfile(){
+  if(room||activeRoomId)throw new Error('Hãy rời phòng PvP trước khi xóa hồ sơ. Rời trận đang đấu sẽ bị xử thua.');
+  if(busy)throw new Error('Đang xử lý yêu cầu PvP. Vui lòng thử lại sau vài giây.');
+  const client=netClient(),bound=deviceIdentity();
+  if(bound?.userId&&!client.userId)throw new Error('Mất phiên xác minh PvP. Liên hệ hỗ trợ để xóa thành tích trên máy chủ.');
+  if(client.userId){
+   if(!client.configured())throw new Error('Không kết nối được máy chủ để xóa thành tích PvP.');
+   await client.deleteProfile();
+  }
+  client.saveSession(null);net=null;
+  try{root.localStorage?.removeItem(DEVICE_ID_KEY);}catch(_){}
+  try{root.sessionStorage?.removeItem('el_pvp_last_room_v138');root.sessionStorage?.removeItem('el_pvp_game_v138');}catch(_){}
+  return true;
+ }
  function mount(adapter){bridge=adapter;const client=netClient();
   const attach=(id,action)=>{const button=$(id);if(button)button.onclick=action;};
   attach('pvpClose',close);attach('pvpRoomOpen',showPanel);
@@ -173,5 +187,5 @@
   try{sessionStorage.removeItem('el_pvp_last_room_v138');sessionStorage.removeItem('el_pvp_game_v138');}catch(_){ }
   if(client.configured()&&client.session&&bridge?.playerName?.()){void guard(async()=>{await ensureDeviceIdentity();refreshPanel();});}
  }
- root.EL_PVP_ONLINE_V138=Object.freeze({mount,open,close,ready,report,next,leave,getRoom:()=>room,getUserId:()=>netClient().userId,configured:()=>netClient().configured()});
+ root.EL_PVP_ONLINE_V138=Object.freeze({mount,open,close,ready,report,next,leave,deleteProfile,getRoom:()=>room,getUserId:()=>netClient().userId,configured:()=>netClient().configured()});
 })(typeof window!=='undefined'?window:globalThis);
